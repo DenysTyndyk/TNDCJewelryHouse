@@ -69,7 +69,6 @@ function CatalogFilters({ filters, onChange, onReset, showSort = true, query, on
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Escape') setHits([]); }}
-            placeholder={t('search.placeholder')}
             maxLength={200}
             autoComplete="off"
           />

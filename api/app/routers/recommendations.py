@@ -23,14 +23,17 @@ def similar(
         default=None, description="Override SIMILAR_SOURCE; vector/hybrid fall back to cbf without embeddings"
     ),
     owner: CartOwner = Depends(get_cart_owner),
+    x_tracking_consent: ConsentHeader = None,
     db: Session = Depends(get_db),
 ):
     source = algorithm or settings.similar_source
+    tracking = telemetry_service.tracking_allowed(db, owner.user_id, x_tracking_consent)
     try:
         algo, ids = engine.cached(
-            db, f"similar:{source}:{product_id}", owner.user_id, owner.session_token,
+            db, f"similar:{source}:{product_id}:{int(tracking)}", owner.user_id, owner.session_token,
             lambda: engine.similar(
-                db, product_id, user_id=owner.user_id, session_token=owner.session_token, source=source
+                db, product_id, user_id=owner.user_id, session_token=owner.session_token,
+                source=source, tracking=tracking,
             ),
         )
     except engine.ProductNotFoundError:

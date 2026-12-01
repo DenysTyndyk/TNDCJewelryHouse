@@ -1,12 +1,16 @@
 import type { Locale } from './catalog';
 
+export type Role = 'User' | 'Manager' | 'Admin';
+export type Consents = { analytics: boolean; marketing: boolean };
+
 export type User = {
   id: number;
   email: string;
-  role: string;
+  role: Role;
   status: string;
   preferred_language: Locale;
   consent_analytics: boolean;
+  consent_marketing: boolean;
   consent_updated_at: string | null; // null = the account never decided on tracking
 };
 
@@ -27,4 +31,5 @@ export type AuthContextValue = {
   signOut: () => Promise<void>;
   changeLanguage: (lang: Locale) => void;
   setAnalyticsConsent: (granted: boolean) => Promise<void>;
+  setConsents: (consents: Consents) => Promise<void>;
 };

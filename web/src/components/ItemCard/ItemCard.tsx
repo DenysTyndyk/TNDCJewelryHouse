@@ -2,9 +2,11 @@ import '../../styles/site.css';
 import ImageSliderOnHover from "./ImageSliderOnHover.jsx";
 import { useCart } from '../../context/cartContext';
 import { useLanguage } from '../../context/languageContext';
+import { useCurrency } from '../../context/currencyContext';
 import type { Item } from '../../types'
 import { Link, useNavigate } from 'react-router-dom';
 import type { MouseEvent } from 'react';
+import { FavoriteButton } from '../index.js';
 
 const activeCart_svg = <svg
 xmlns="http://www.w3.org/2000/svg"
@@ -29,12 +31,11 @@ aria-hidden="true"
 function ItemCard({ item, onOpen }: { item: Item; onOpen?: () => void }) {
     const { cart } = useCart();
     const { t } = useLanguage();
+    const { format } = useCurrency();
     const navigate = useNavigate();
     const isInCart = cart.items.some((line) => line.product_slug === item.slug);
     const productUrl = `/products/${item.slug}`;
 
-    // Not a <Link>: the slider has indicator <button>s, and buttons inside a link are invalid HTML.
-    // Mouse-only shortcut; keyboard and screen-reader users open the product via the name link.
     const openFromPhoto = (e: MouseEvent) => {
       if ((e.target as HTMLElement).closest('button')) return; // indicator click switches the photo
       onOpen?.();
@@ -49,8 +50,10 @@ function ItemCard({ item, onOpen }: { item: Item; onOpen?: () => void }) {
         <span className="product__cat">{item.category}</span>
 <h3 className="product__name"><Link to={`/products/${item.slug}`} onClick={onOpen}>{item.title}</Link></h3>
         {item.description && <p className="product__description">{item.description}</p>}
+
         <div className="product__price-row">
-<span className="product__price">{item.currency ?? 'UAH'} {item.price}</span>
+<span className="product__price">{format(item.price)}</span>
+          <FavoriteButton productId={item.id} />
           <Link to={isInCart ? '/cart' : `/products/${item.slug}`} className="add-to-cart-btn" onClick={onOpen} aria-label={isInCart ? t('product.goToCart') : t('product.addToCart')}>
             {activeCart_svg}
           </Link>

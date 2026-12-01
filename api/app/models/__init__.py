@@ -1,6 +1,7 @@
 from app.models.catalog import (
     Category,
     CategoryTranslation,
+    ExchangeRate,
     Gemstone,
     PriceHistory,
     Product,
@@ -24,7 +25,7 @@ from app.models.user import (
 
 __all__ = [
     "Cart", "CartItem", "Category", "CategoryTranslation", "EmailVerificationToken",
-    "Favorite", "Gemstone", "Order", "OrderItem",
+    "ExchangeRate", "Favorite", "Gemstone", "Order", "OrderItem",
     "PasswordResetToken", "Payment", "PriceHistory", "Product", "ProductEmbedding",
     "ProductGemstone", "ProductImage", "ProductTranslation", "ProductVariant",
     "RefreshToken", "SearchQuery", "ShippingMethod", "User", "UserAddress",

@@ -23,7 +23,6 @@ function Home() {
       <section className="hero">
         <div className="hero__media" aria-hidden="true">
           <div className="hero__glow"></div>
-          <img className="hero__ornament" src="/brand/moodboard.png" alt="" />
         </div>
         <div className="hero__content">
           <p className="hero__brand reveal">TNDC Jewelry House</p>

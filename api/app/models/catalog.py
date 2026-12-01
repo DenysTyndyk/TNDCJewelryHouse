@@ -146,6 +146,26 @@ class VariantPrice(Base):
     )
 
 
+class ExchangeRate(Base):
+    """D9: admin-set rate for showing UAH prices in other currencies. Display only; orders stay in UAH."""
+
+    __tablename__ = "exchange_rates"
+
+    currency: Mapped[Currency] = mapped_column(pg_enum(Currency, "currency"), primary_key=True)
+    rate_to_uah: Mapped[Decimal] = mapped_column(Numeric(12, 4))  # UAH per 1 unit of `currency`
+    source: Mapped[str] = mapped_column(String(10))  # 'manual' | 'nbu'
+    updated_at: Mapped[updated_at_col]
+    updated_by: Mapped[Optional[int]] = mapped_column(
+        BigInteger, ForeignKey("users.id", ondelete="SET NULL")
+    )
+
+    __table_args__ = (
+        CheckConstraint("rate_to_uah > 0", name="rate_positive"),
+        CheckConstraint("currency <> 'UAH'", name="not_base_currency"),
+        CheckConstraint("source IN ('manual', 'nbu')", name="source_valid"),
+    )
+
+
 class PriceHistory(Base):
     """Source for the EU Omnibus rule: lowest price in the 30 days before a sale (PL)."""
 

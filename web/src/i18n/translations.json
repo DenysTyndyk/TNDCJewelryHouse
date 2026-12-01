@@ -7,12 +7,82 @@
       "about": "Про нас",
       "contact": "Контакти",
       "cart": "Кошик",
+      "favorites": "Обране",
       "account": "Акаунт",
       "login": "Увійти",
       "menu": "Меню",
       "close": "Закрити",
       "openMenu": "Відкрити меню",
-      "closeMenu": "Закрити меню"
+      "closeMenu": "Закрити меню",
+      "admin": "Адмін",
+      "currency": "Валюта"
+    },
+    "admin": {
+      "products": "Товари",
+      "rates": "Курси валют",
+      "newProduct": "Новий товар",
+      "editProduct": "Редагування товару",
+      "backToList": "До списку",
+      "search": "Пошук",
+      "category": "Категорія",
+      "status": "Статус",
+      "all": "Усі",
+      "published": "Опубліковано",
+      "draft": "Чернетка",
+      "loading": "Завантаження…",
+      "empty": "Нічого не знайдено",
+      "photo": "Фото",
+      "name": "Назва",
+      "price": "Ціна",
+      "stock": "Залишок",
+      "prev": "Назад",
+      "next": "Далі",
+      "basics": "Основне",
+      "slug": "Slug (адреса)",
+      "featured": "Рекомендований",
+      "save": "Зберегти",
+      "create": "Створити",
+      "publish": "Опублікувати",
+      "unpublish": "Зняти з публікації",
+      "delete": "Видалити",
+      "confirmDelete": "Видалити остаточно?",
+      "deleteConflict": "Товар уже є в замовленнях, його не можна видалити. Зніміть його з публікації.",
+      "createFirst": "Збережіть товар, щоб додати переклади, варіанти, фото й камені.",
+      "translations": "Переклади",
+      "ukRequired": "Український переклад обов'язковий: без нього в каталозі показується slug.",
+      "description": "Опис",
+      "variants": "Варіанти",
+      "addVariant": "Додати варіант",
+      "size": "Розмір",
+      "metal": "Метал",
+      "color": "Колір",
+      "fineness": "Проба",
+      "weight": "Вага, г",
+      "salePrice": "Ціна зі знижкою",
+      "saleFrom": "Знижка з",
+      "saleTo": "Знижка до",
+      "images": "Фото",
+      "upload": "Завантажити",
+      "alt": "Опис фото (alt)",
+      "primary": "Головне",
+      "makePrimary": "Зробити головним",
+      "gemstones": "Камені",
+      "gemstone": "Камінь",
+      "type": "Тип",
+      "quantity": "Кількість",
+      "carat": "Карати",
+      "add": "Додати",
+      "remove": "Прибрати",
+      "fetchNbu": "Підтягнути курс НБУ",
+      "ratesHint": "Курс — скільки гривень за 1 одиницю валюти. Лише для показу цін: кошик і оплата завжди в UAH. Курс НБУ підставляється у форму, зберігає його кнопка «Зберегти».",
+      "currency": "Валюта",
+      "savedRate": "Поточний курс",
+      "newRate": "Новий курс, UAH",
+      "source": "Джерело",
+      "source_manual": "Вручну",
+      "source_nbu": "НБУ",
+      "notSet": "Не задано: валюта не показується",
+      "savedOk": "Курси збережено"
     },
     "reco": {
       "forYou": "Рекомендовано для вас",
@@ -24,7 +94,6 @@
       "eyebrow": "Пошук",
       "title": "Пошук",
       "label": "Пошук",
-      "placeholder": "Наприклад, подарунок мамі",
       "prompt": "Введіть запит у полі пошуку",
       "empty": "За цим запитом нічого не знайдено",
       "found": "Знайдено",
@@ -33,10 +102,12 @@
     },
     "footer": {
       "copyright": "© TNDC Jewelry House",
-      "visit": "Відвідати майстерню"
+      "visit": "Відвідати майстерню",
+      "cookieSettings": "Налаштування cookies",
+      "privacy": "Політика конфіденційності"
     },
     "home": {
-      "heroText": "Вироби з золота і малахіту, виготовлені вручну — для щоденної елегантності та довгої пам'яті.",
+      "heroText": "Вироби із золота і малахіту, виготовлені вручну — для щоденної елегантності та довгої пам'яті.",
       "exploreCollection": "Переглянути колекцію",
       "newArrivals": "Новинки",
       "newArrivalsEyebrow": "Актуальні новинки",
@@ -47,9 +118,9 @@
     "categories": {
       "eyebrow": "Колекція",
       "title": "Категорії",
-      "filterAll": "Всі",
+      "filterAll": "Усі",
       "filters": { "Earrings": "Сережки", "Necklaces": "Кольє", "Rings": "Каблучки", "Bracelets": "Браслети" },
-      "panel": { "any": "Будь-який", "priceMax": "Ціна до, грн", "inStock": "В наявності", "sort": "Сортування", "reset": "Скинути", "empty": "За цими фільтрами нічого не знайдено", "more": "Показати ще" },
+      "panel": { "any": "Будь-який", "priceMax": "Ціна до, грн", "inStock": "У наявності", "sort": "Сортування", "reset": "Скинути", "empty": "За цими фільтрами нічого не знайдено", "more": "Показати ще" },
       "sort": { "newest": "Новинки", "price_asc": "Спочатку дешевші", "price_desc": "Спочатку дорожчі", "popular": "Популярні", "recommended": "Для вас" }
     },
     "about": {
@@ -63,14 +134,14 @@
       "assortmentList2": "Індивідуальне виготовлення: створення ексклюзивних прикрас під замовлення за вашими побажаннями або навіть за власним ескізом чи малюнком.",
       "assortmentList3": "Сервіс: повний спектр ювелірних послуг та обслуговування.",
       "philosophyTitle": "Філософія бренду",
-      "philosophyQuote": "«Я можу з впевненістю сказати, що за роки роботи мені вдалося зібрати команду справжніх професіоналів, які здатні виготовити прикрасу будь-якої складності. Наша головна мета — втілювати в життя мрії українців.»",
+      "philosophyQuote": "«Я можу з упевненістю сказати, що за роки роботи мені вдалося зібрати команду справжніх професіоналів, які здатні виготовити прикрасу будь-якої складності. Наша головна мета — втілювати в життя мрії українців».",
       "philosophyAuthor": "— Наталія ТИНДИК, засновниця бренду",
       "whyUsTitle": "Чому обирають нас?",
-      "whyUs1": "Індивідуальний підхід: Ми підбираємо прикраси з урахуванням побажань та фінансових можливостей кожного клієнта.",
-      "whyUs2": "Гарантія якості: Багаторічний досвід майстрів у поєднанні з сучасними технологіями дозволяє нам давати офіційну гарантію на всі вироби.",
+      "whyUs1": "Індивідуальний підхід: ми підбираємо прикраси з урахуванням побажань та фінансових можливостей кожного клієнта.",
+      "whyUs2": "Гарантія якості: багаторічний досвід майстрів у поєднанні з сучасними технологіями дозволяє нам давати офіційну гарантію на всі вироби.",
       "whyUs3": "Визнання та досвід: TNDC JEWELRY HOUSE — постійний учасник і лауреат міжнародних виставок, таких як «Ювелірний світ», «Ювелір Престиж», «Ювелір Еліт» та «Ювелірний салон».",
       "whyUs4": "У 2019 році засновниця бренду Наталія Дмитрівна стала лауреаткою конкурсу «Жінка Вінниччини», успішно поєднуючи розбудову ювелірного дому, громадську діяльність та виховання сина.",
-      "whyUs5": "Подаруйте своєму образу довершений та сяючий штрих разом із колекцією від TNDC JEWELRY HOUSE!",
+      "whyUs5": "Подаруйте своєму образу довершений і сяйливий штрих разом із колекцією від TNDC JEWELRY HOUSE!",
       "statCraftLabel": "Майстерність",
       "statCraftValue": "Вироби зі срібла і золота, інкрустовані діамантами, рубінами, смарагдами та іншим дорогоцінним камінням",
       "statLanguagesLabel": "Мови",
@@ -89,7 +160,7 @@
       "send": "Надіслати",
       "mapAlt": "Заповнювач карти",
       "hoursLabel": "Години роботи",
-      "hoursValue": "Пн-Пт 9:00-18:00"
+      "hoursValue": "Пн–Пт 9:00–18:00"
     },
     "cart": {
       "eyebrow": "Покупки",
@@ -100,16 +171,78 @@
       "emptyLink": "Перейти",
       "orderSummary": "Підсумок замовлення",
       "subtotal": "Разом",
-      "total": "Всього",
+      "total": "Усього",
       "checkout": "Оформити замовлення",
       "continueShopping": "Продовжити покупки"
     },
+    "favorites": {
+      "title": "Обране",
+      "empty": "Ви ще нічого не додали в обране.",
+      "add": "Додати в обране",
+      "remove": "Прибрати з обраного"
+    },
+    "privacy": {
+      "title": "Політика конфіденційності",
+      "demoNotice": "Демонстраційний текст. Дані адміністратора вигадані.",
+      "controller": {
+        "title": "Адміністратор даних",
+        "text": "ТОВ «ТНДЦ Ювелірний Дім», м. Київ, вул. Прикладна, 1, privacy@tndc.example."
+      },
+      "data": {
+        "title": "Які дані ми збираємо",
+        "text": "Дані акаунта (e-mail, пароль у вигляді хешу), профіль, адреси доставки, замовлення, обрані товари. Події поведінки (перегляди, пошук, кошик) — лише за вашою згодою на аналітику."
+      },
+      "purpose": {
+        "title": "Мета та правова підстава (ст. 6 RODO)",
+        "text": "Виконання договору — акаунт, замовлення, обране.\nЗгода — аналітика, персоналізація рекомендацій, маркетинг.\nЮридичний обов'язок — облік замовлень."
+      },
+      "recipients": {
+        "title": "Отримувачі даних",
+        "text": "Служба доставки (Нова Пошта), платіжний оператор (LiqPay / Monobank, тестове середовище), хостинг-провайдер."
+      },
+      "retention": {
+        "title": "Строк зберігання",
+        "text": "Події поведінки — 90 днів, після чого вони анонімізуються. Акаунт — до його видалення. Замовлення — протягом строку бухгалтерського обліку."
+      },
+      "rights": {
+        "title": "Ваші права",
+        "text": "Доступ до даних, їх виправлення, видалення акаунта (сторінка «Акаунт»), перенесення даних, відкликання згоди будь-коли (посилання «Налаштування cookies» у футері), скарга до наглядового органу (UODO або Уповноважений Верховної Ради України з прав людини)."
+      },
+      "storage": {
+        "title": "Cookies та localStorage",
+        "name": "Назва",
+        "purpose": "Для чого",
+        "category": "Категорія",
+        "necessary": "Необхідні",
+        "items": {
+          "refresh_token": "Підтримує вхід в акаунт (httpOnly, 30 днів).",
+          "cartSession": "Ідентифікує кошик гостя; за згодою на аналітику — також події поведінки.",
+          "consent": "Зберігає ваш вибір щодо згод.",
+          "language": "Зберігає обрану мову інтерфейсу.",
+          "currency": "Зберігає обрану валюту відображення цін."
+        }
+      },
+      "contact": {
+        "title": "Контакт",
+        "text": "З питань щодо даних пишіть на privacy@tndc.example."
+      }
+    },
     "consent": {
-      "title": "Персоналізація",
-      "text": "Ми можемо запам'ятовувати, які прикраси ви переглядаєте, щоб показувати схожі. Без вашої згоди ми цього не робимо.",
+      "title": "Cookies і персоналізація",
+      "text": "Необхідні дані потрібні для входу й кошика. Аналітику та маркетинг вмикаємо лише за вашою згодою.",
       "privacyLink": "Політика конфіденційності",
-      "accept": "Погоджуюсь",
-      "decline": "Відмовитись",
+      "acceptAll": "Прийняти все",
+      "declineAll": "Відхилити все",
+      "customize": "Налаштувати",
+      "save": "Зберегти вибір",
+      "close": "Закрити",
+      "necessary": "Необхідні",
+      "necessaryHint": "Вхід в акаунт, кошик, мова і ваш вибір щодо згоди. Завжди увімкнені.",
+      "analytics": "Аналітика та персоналізація",
+      "analyticsHint": "Запам'ятовуємо перегляди й обране, щоб підбирати схожі прикраси.",
+      "marketing": "Маркетинг",
+      "marketingHint": "Листи про новинки та знижки.",
+      "accountMarketing": "Отримувати листи про новинки та знижки",
       "accountToggle": "Дозволити збирати дані про перегляди для персональних рекомендацій",
       "withdrawNote": "Згоду можна відкликати будь-коли; вже зібрані дані буде знеособлено.",
       "saveError": "Не вдалося зберегти. Спробуйте ще раз."
@@ -128,7 +261,7 @@
       "name": "Ім'я та прізвище",
       "phone": "Телефон",
       "delivery": "Доставка",
-      "provider": { "NovaPoshta": "Нова Пошта — відділення", "UkrPoshta": "Укрпошта", "Courier": "Курʼєр по Києву" },
+      "provider": { "NovaPoshta": "Нова Пошта — відділення", "UkrPoshta": "Укрпошта", "Courier": "Кур'єр (Київ)" },
       "days": "дн.",
       "free": "Безкоштовно",
       "city": "Місто",
@@ -177,10 +310,10 @@
         "submitting": "Реєструємо…",
         "haveAccount": "Вже є акаунт?",
         "signIn": "Увійти",
-        "passwordMismatch": "Паролі не співпадають",
-        "invalidPhone": "Невірний формат номера телефону. Приклад: +380501234567",
+        "passwordMismatch": "Паролі не збігаються",
+        "invalidPhone": "Неправильний формат номера телефону. Приклад: +380501234567",
         "doneTitle": "Перевірте пошту",
-        "doneSubtitle": "Якщо ця email-адреса ще не зареєстрована, на неї надіслано лист з посиланням для підтвердження акаунта. Перейдіть за ним, а тоді увійдіть.",
+        "doneSubtitle": "Якщо ця email-адреса ще не зареєстрована, на неї надіслано лист із посиланням для підтвердження акаунта. Перейдіть за ним, а тоді увійдіть.",
         "toLogin": "До сторінки входу"
       },
       "forgotPassword": {
@@ -191,7 +324,7 @@
         "rememberedPassword": "Згадали пароль?",
         "signIn": "Увійти",
         "doneTitle": "Перевірте пошту",
-        "doneSubtitle": "Якщо ця email-адреса зареєстрована, на неї надіслано лист з посиланням для скидання пароля.",
+        "doneSubtitle": "Якщо ця email-адреса зареєстрована, на неї надіслано лист із посиланням для скидання пароля.",
         "toLogin": "До сторінки входу"
       },
       "resetPassword": {
@@ -239,12 +372,82 @@
       "about": "O nas",
       "contact": "Kontakt",
       "cart": "Koszyk",
+      "favorites": "Ulubione",
       "account": "Konto",
       "login": "Zaloguj się",
       "menu": "Menu",
       "close": "Zamknij",
       "openMenu": "Otwórz menu",
-      "closeMenu": "Zamknij menu"
+      "closeMenu": "Zamknij menu",
+      "admin": "Admin",
+      "currency": "Waluta"
+    },
+    "admin": {
+      "products": "Produkty",
+      "rates": "Kursy walut",
+      "newProduct": "Nowy produkt",
+      "editProduct": "Edycja produktu",
+      "backToList": "Do listy",
+      "search": "Szukaj",
+      "category": "Kategoria",
+      "status": "Status",
+      "all": "Wszystkie",
+      "published": "Opublikowany",
+      "draft": "Szkic",
+      "loading": "Ładowanie…",
+      "empty": "Nic nie znaleziono",
+      "photo": "Zdjęcie",
+      "name": "Nazwa",
+      "price": "Cena",
+      "stock": "Stan",
+      "prev": "Wstecz",
+      "next": "Dalej",
+      "basics": "Podstawowe",
+      "slug": "Slug (adres)",
+      "featured": "Polecany",
+      "save": "Zapisz",
+      "create": "Utwórz",
+      "publish": "Opublikuj",
+      "unpublish": "Wycofaj z publikacji",
+      "delete": "Usuń",
+      "confirmDelete": "Usunąć na stałe?",
+      "deleteConflict": "Produkt jest już w zamówieniach i nie można go usunąć. Wycofaj go z publikacji.",
+      "createFirst": "Zapisz produkt, aby dodać tłumaczenia, warianty, zdjęcia i kamienie.",
+      "translations": "Tłumaczenia",
+      "ukRequired": "Tłumaczenie ukraińskie jest wymagane: bez niego katalog pokazuje slug.",
+      "description": "Opis",
+      "variants": "Warianty",
+      "addVariant": "Dodaj wariant",
+      "size": "Rozmiar",
+      "metal": "Metal",
+      "color": "Kolor",
+      "fineness": "Próba",
+      "weight": "Waga, g",
+      "salePrice": "Cena promocyjna",
+      "saleFrom": "Promocja od",
+      "saleTo": "Promocja do",
+      "images": "Zdjęcia",
+      "upload": "Prześlij",
+      "alt": "Opis zdjęcia (alt)",
+      "primary": "Główne",
+      "makePrimary": "Ustaw jako główne",
+      "gemstones": "Kamienie",
+      "gemstone": "Kamień",
+      "type": "Typ",
+      "quantity": "Ilość",
+      "carat": "Karaty",
+      "add": "Dodaj",
+      "remove": "Usuń",
+      "fetchNbu": "Pobierz kurs NBU",
+      "ratesHint": "Kurs — ile hrywien za 1 jednostkę waluty. Tylko do wyświetlania cen: koszyk i płatność są zawsze w UAH. Kurs NBU trafia do formularza, zapisuje go przycisk „Zapisz”.",
+      "currency": "Waluta",
+      "savedRate": "Aktualny kurs",
+      "newRate": "Nowy kurs, UAH",
+      "source": "Źródło",
+      "source_manual": "Ręcznie",
+      "source_nbu": "NBU",
+      "notSet": "Nie ustawiono: waluta nie jest pokazywana",
+      "savedOk": "Kursy zapisane"
     },
     "reco": {
       "forYou": "Polecane dla Ciebie",
@@ -256,7 +459,6 @@
       "eyebrow": "Wyszukiwanie",
       "title": "Wyszukiwanie",
       "label": "Szukaj",
-      "placeholder": "Np. prezent dla mamy",
       "prompt": "Wpisz zapytanie w polu wyszukiwania",
       "empty": "Brak wyników dla tego zapytania",
       "found": "Znaleziono",
@@ -265,7 +467,9 @@
     },
     "footer": {
       "copyright": "© TNDC Jewelry House",
-      "visit": "Odwiedź pracownię"
+      "visit": "Odwiedź pracownię",
+      "cookieSettings": "Ustawienia cookies",
+      "privacy": "Polityka prywatności"
     },
     "home": {
       "heroText": "Ręcznie wykonane wyroby ze złota i malachitu — na codzienną elegancję i trwałą pamięć.",
@@ -302,7 +506,7 @@
       "whyUs2": "Gwarancja jakości: wieloletnie doświadczenie mistrzów w połączeniu z nowoczesnymi technologiami pozwala nam udzielać oficjalnej gwarancji na wszystkie wyroby.",
       "whyUs3": "Uznanie i doświadczenie: TNDC JEWELRY HOUSE jest stałym uczestnikiem i laureatem międzynarodowych wystaw, takich jak „Świat Jubilerski”, „Jubiler Prestiż”, „Jubiler Elit” i „Salon Jubilerski”.",
       "whyUs4": "W 2019 roku założycielka marki, Natalia Dmytriwna, została laureatką konkursu „Kobieta Winnicczyzny”, z sukcesem łącząc rozwój domu jubilerskiego, działalność społeczną i wychowanie syna.",
-      "whyUs5": "Podaruj swojemu wizerunkowi dopracowany i promienny akcent wraz z kolekcją TNDC JEWELRY HOUSE!",
+      "whyUs5": "Nadaj swojemu wizerunkowi dopracowany, promienny akcent dzięki kolekcji TNDC JEWELRY HOUSE!",
       "statCraftLabel": "Rzemiosło",
       "statCraftValue": "Wyroby ze srebra i złota, wysadzane diamantami, rubinami, szmaragdami i innymi kamieniami szlachetnymi",
       "statLanguagesLabel": "Języki",
@@ -319,9 +523,9 @@
       "message": "Wiadomość",
       "messagePlaceholder": "Jak możemy pomóc?",
       "send": "Wyślij wiadomość",
-      "mapAlt": "Zastępnik mapy",
+      "mapAlt": "Miejsce na mapę",
       "hoursLabel": "Godziny otwarcia",
-      "hoursValue": "Pon-Pt 9:00-18:00"
+      "hoursValue": "Pn–Pt 9:00–18:00"
     },
     "cart": {
       "eyebrow": "Zakupy",
@@ -336,12 +540,74 @@
       "checkout": "Przejdź do kasy",
       "continueShopping": "Kontynuuj zakupy"
     },
+    "favorites": {
+      "title": "Ulubione",
+      "empty": "Nie masz jeszcze ulubionych produktów.",
+      "add": "Dodaj do ulubionych",
+      "remove": "Usuń z ulubionych"
+    },
+    "privacy": {
+      "title": "Polityka prywatności",
+      "demoNotice": "Tekst demonstracyjny. Dane administratora są fikcyjne.",
+      "controller": {
+        "title": "Administrator danych",
+        "text": "TOW „TNDC Dom Jubilerski”, Kijów, ul. Przykładowa 1, privacy@tndc.example."
+      },
+      "data": {
+        "title": "Jakie dane zbieramy",
+        "text": "Dane konta (e-mail, hasło w postaci skrótu), profil, adresy dostawy, zamówienia, ulubione produkty. Zdarzenia zachowania (wyświetlenia, wyszukiwanie, koszyk) — wyłącznie za zgodą na analitykę."
+      },
+      "purpose": {
+        "title": "Cel i podstawa prawna (art. 6 RODO)",
+        "text": "Wykonanie umowy — konto, zamówienia, ulubione.\nZgoda — analityka, personalizacja rekomendacji, marketing.\nObowiązek prawny — ewidencja zamówień."
+      },
+      "recipients": {
+        "title": "Odbiorcy danych",
+        "text": "Firma kurierska (Nova Poshta), operator płatności (LiqPay / Monobank, środowisko testowe), dostawca hostingu."
+      },
+      "retention": {
+        "title": "Okres przechowywania",
+        "text": "Zdarzenia zachowania — 90 dni, potem są anonimizowane. Konto — do jego usunięcia. Zamówienia — przez okres wymagany przepisami rachunkowymi."
+      },
+      "rights": {
+        "title": "Twoje prawa",
+        "text": "Dostęp do danych, ich sprostowanie, usunięcie konta (strona „Konto”), przenoszenie danych, wycofanie zgody w dowolnym momencie (link „Ustawienia cookies” w stopce), skarga do organu nadzorczego (UODO lub Rzecznik Praw Człowieka Rady Najwyższej Ukrainy)."
+      },
+      "storage": {
+        "title": "Cookies i localStorage",
+        "name": "Nazwa",
+        "purpose": "Cel",
+        "category": "Kategoria",
+        "necessary": "Niezbędne",
+        "items": {
+          "refresh_token": "Utrzymuje zalogowanie (httpOnly, 30 dni).",
+          "cartSession": "Identyfikuje koszyk gościa; za zgodą na analitykę — także zdarzenia zachowania.",
+          "consent": "Zapamiętuje Twój wybór zgód.",
+          "language": "Zapamiętuje wybrany język interfejsu.",
+          "currency": "Zapamiętuje wybraną walutę wyświetlania cen."
+        }
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "W sprawach danych osobowych pisz na privacy@tndc.example."
+      }
+    },
     "consent": {
-      "title": "Personalizacja",
-      "text": "Możemy zapamiętywać, jaką biżuterię przeglądasz, aby pokazywać podobne produkty. Bez Twojej zgody tego nie robimy.",
+      "title": "Cookies i personalizacja",
+      "text": "Niezbędne dane są potrzebne do logowania i koszyka. Analitykę i marketing włączamy tylko za Twoją zgodą.",
       "privacyLink": "Polityka prywatności",
-      "accept": "Zgadzam się",
-      "decline": "Odmawiam",
+      "acceptAll": "Akceptuj wszystko",
+      "declineAll": "Odrzuć wszystko",
+      "customize": "Dostosuj",
+      "save": "Zapisz wybór",
+      "close": "Zamknij",
+      "necessary": "Niezbędne",
+      "necessaryHint": "Logowanie, koszyk, język i Twój wybór dotyczący zgody. Zawsze włączone.",
+      "analytics": "Analityka i personalizacja",
+      "analyticsHint": "Zapamiętujemy oglądane produkty i ulubione, aby dobierać podobną biżuterię.",
+      "marketing": "Marketing",
+      "marketingHint": "E-maile o nowościach i rabatach.",
+      "accountMarketing": "Chcę otrzymywać e-maile o nowościach i rabatach",
       "accountToggle": "Zezwalaj na zbieranie danych o przeglądaniu w celu personalizowanych rekomendacji",
       "withdrawNote": "Zgodę można wycofać w każdej chwili; zebrane dane zostaną zanonimizowane.",
       "saveError": "Nie udało się zapisać. Spróbuj ponownie."
@@ -391,7 +657,7 @@
         "submitting": "Logowanie…",
         "noAccount": "Nie masz konta?",
         "signUp": "Zarejestruj się",
-        "forgotPassword": "Zapomniałeś hasła?"
+        "forgotPassword": "Nie pamiętasz hasła?"
       },
       "register": {
         "title": "Rejestracja",
@@ -416,8 +682,8 @@
         "toLogin": "Przejdź do logowania"
       },
       "forgotPassword": {
-        "title": "Zapomniałeś hasła?",
-        "subtitle": "Podaj email — wyślemy link do zresetowania hasła",
+        "title": "Nie pamiętasz hasła?",
+        "subtitle": "Podaj adres e-mail — wyślemy link do zresetowania hasła",
         "submit": "Wyślij link",
         "submitting": "Wysyłanie…",
         "rememberedPassword": "Pamiętasz hasło?",
@@ -437,9 +703,9 @@
         "missingToken": "Brak tokenu w linku."
       },
       "verifyEmail": {
-        "title": "Potwierdzenie email",
+        "title": "Potwierdzenie adresu e-mail",
         "checking": "Sprawdzamy token…",
-        "success": "Email został pomyślnie potwierdzony.",
+        "success": "Adres e-mail został pomyślnie potwierdzony.",
         "signIn": "Zaloguj się",
         "toLogin": "Przejdź do logowania",
         "missingToken": "Brak tokenu potwierdzającego w linku."
@@ -471,12 +737,82 @@
       "about": "About",
       "contact": "Contact",
       "cart": "Cart",
+      "favorites": "Favourites",
       "account": "Account",
-      "login": "Login",
+      "login": "Log in",
       "menu": "Menu",
       "close": "Close",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "admin": "Admin",
+      "currency": "Currency"
+    },
+    "admin": {
+      "products": "Products",
+      "rates": "Exchange rates",
+      "newProduct": "New product",
+      "editProduct": "Edit product",
+      "backToList": "Back to list",
+      "search": "Search",
+      "category": "Category",
+      "status": "Status",
+      "all": "All",
+      "published": "Published",
+      "draft": "Draft",
+      "loading": "Loading…",
+      "empty": "Nothing found",
+      "photo": "Photo",
+      "name": "Name",
+      "price": "Price",
+      "stock": "Stock",
+      "prev": "Previous",
+      "next": "Next",
+      "basics": "Basics",
+      "slug": "Slug (URL)",
+      "featured": "Featured",
+      "save": "Save",
+      "create": "Create",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "delete": "Delete",
+      "confirmDelete": "Delete permanently?",
+      "deleteConflict": "This product is already in orders and cannot be deleted. Unpublish it instead.",
+      "createFirst": "Save the product to add translations, variants, photos and gemstones.",
+      "translations": "Translations",
+      "ukRequired": "The Ukrainian translation is required: without it the catalogue shows the slug.",
+      "description": "Description",
+      "variants": "Variants",
+      "addVariant": "Add variant",
+      "size": "Size",
+      "metal": "Metal",
+      "color": "Color",
+      "fineness": "Fineness",
+      "weight": "Weight, g",
+      "salePrice": "Sale price",
+      "saleFrom": "Sale from",
+      "saleTo": "Sale until",
+      "images": "Photos",
+      "upload": "Upload",
+      "alt": "Photo description (alt)",
+      "primary": "Primary",
+      "makePrimary": "Make primary",
+      "gemstones": "Gemstones",
+      "gemstone": "Gemstone",
+      "type": "Type",
+      "quantity": "Quantity",
+      "carat": "Carat",
+      "add": "Add",
+      "remove": "Remove",
+      "fetchNbu": "Fetch NBU rates",
+      "ratesHint": "A rate is how many hryvnias one unit of the currency costs. Display only: the cart and payment are always in UAH. NBU rates only fill the form; the Save button stores them.",
+      "currency": "Currency",
+      "savedRate": "Current rate",
+      "newRate": "New rate, UAH",
+      "source": "Source",
+      "source_manual": "Manual",
+      "source_nbu": "NBU",
+      "notSet": "Not set: the currency is hidden",
+      "savedOk": "Rates saved"
     },
     "reco": {
       "forYou": "Recommended for you",
@@ -488,7 +824,6 @@
       "eyebrow": "Search",
       "title": "Search",
       "label": "Search",
-      "placeholder": "E.g. a gift for mom",
       "prompt": "Type a query in the search field",
       "empty": "Nothing found for this query",
       "found": "Found",
@@ -497,13 +832,15 @@
     },
     "footer": {
       "copyright": "© TNDC Jewelry House",
-      "visit": "Visit the atelier"
+      "visit": "Visit the atelier",
+      "cookieSettings": "Cookie settings",
+      "privacy": "Privacy policy"
     },
     "home": {
       "heroText": "Hand-finished pieces in gold and malachite — made for everyday elegance and lasting memory.",
       "exploreCollection": "Explore collection",
       "newArrivals": "New arrivals",
-      "newArrivalsEyebrow": "Current new arrivals",
+      "newArrivalsEyebrow": "Just arrived",
       "newArrivalsLead": "Fresh from the atelier — clover motifs, soft gold, and deep green stone.",
       "browse": "Browse",
       "categoriesTitle": "Categories"
@@ -520,7 +857,7 @@
       "eyebrow": "Our story",
       "title": "About us",
       "lead": "A family atelier where gold, stone, and careful hands meet.",
-      "paragraph1": "The TNDC JEWELRY HOUSE was founded in 2009 by Natalia Tyndyk from Vinnytsia. For over 12 years we have been creating genuine works of art with a unique and recognizable design.\nSilver and gold pieces set with diamonds, rubies, emeralds, and other precious stones have won the hearts of our clients with their refinement and elegance.",
+      "paragraph1": "TNDC JEWELRY HOUSE was founded in 2009 by Natalia Tyndyk from Vinnytsia. For over 12 years we have been creating genuine works of art with a unique and recognisable design.\nSilver and gold pieces set with diamonds, rubies, emeralds, and other precious stones have won the hearts of our clients with their refinement and elegance.",
       "assortmentTitle": "Our range and services",
       "assortmentText": "We continuously refresh our collections, responding to global jewellery trends while keeping the highest quality standards. In our catalogue you will find a wide selection of original jewellery:",
       "assortmentList1": "Classic and designer pieces: rings, earrings, necklaces, pendants, chains, bracelets.",
@@ -532,8 +869,8 @@
       "whyUsTitle": "Why choose us?",
       "whyUs1": "Individual approach: we select jewellery considering the wishes and budget of every client.",
       "whyUs2": "Quality guarantee: years of craftsmanship combined with modern technology let us give an official guarantee on all our pieces.",
-      "whyUs3": "Recognition and experience: TNDC JEWELRY HOUSE is a regular participant and laureate of international exhibitions such as \"Jewellery World\", \"Jeweller Prestige\", \"Jeweller Elite\" and \"Jewellery Salon\".",
-      "whyUs4": "In 2019 the brand's founder, Natalia Dmytrivna, became a laureate of the \"Woman of Vinnytsia Region\" contest, successfully combining growing a jewellery house, community work, and raising her son.",
+      "whyUs3": "Recognition and experience: TNDC JEWELRY HOUSE is a regular participant and award winner at international exhibitions such as \"Jewellery World\", \"Jeweller Prestige\", \"Jeweller Elite\" and \"Jewellery Salon\".",
+      "whyUs4": "In 2019 the brand's founder, Natalia Dmytrivna, became a prize-winner in the \"Woman of Vinnytsia Region\" contest, successfully combining building a jewellery house with community work and raising her son.",
       "whyUs5": "Give your look a polished, radiant finishing touch with a collection from TNDC JEWELRY HOUSE!",
       "statCraftLabel": "Craft",
       "statCraftValue": "Silver and gold pieces set with diamonds, rubies, emeralds, and other precious stones",
@@ -553,27 +890,89 @@
       "send": "Send message",
       "mapAlt": "Map placeholder",
       "hoursLabel": "Hours",
-      "hoursValue": "Mon-Fri 9:00-18:00"
+      "hoursValue": "Mon–Fri 9:00–18:00"
     },
     "cart": {
       "eyebrow": "Shopping",
       "quantity": "Quantity",
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",
-      "emptyMessage": "Your cart is empty. Return to the shop to browse accessories",
-      "emptyLink": "Click",
+      "emptyMessage": "Your cart is empty. Return to the shop to browse jewellery",
+      "emptyLink": "Go to shop",
       "orderSummary": "Order summary",
       "subtotal": "Subtotal",
       "total": "Total",
       "checkout": "Proceed to checkout",
       "continueShopping": "Continue shopping"
     },
+    "favorites": {
+      "title": "Favourites",
+      "empty": "You have no favourites yet.",
+      "add": "Add to favourites",
+      "remove": "Remove from favourites"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "demoNotice": "Demo text. The controller's details are fictional.",
+      "controller": {
+        "title": "Data controller",
+        "text": "TNDC Jewelry House LLC, 1 Prykladna St., Kyiv, privacy@tndc.example."
+      },
+      "data": {
+        "title": "What data we collect",
+        "text": "Account data (e-mail, password stored as a hash), profile, delivery addresses, orders, favourites. Behaviour events (views, searches, cart) — only with your analytics consent."
+      },
+      "purpose": {
+        "title": "Purpose and legal basis (Art. 6 GDPR)",
+        "text": "Performance of a contract — account, orders, favourites.\nConsent — analytics, personalised recommendations, marketing.\nLegal obligation — order records."
+      },
+      "recipients": {
+        "title": "Recipients",
+        "text": "Delivery service (Nova Poshta), payment provider (LiqPay / Monobank, sandbox), hosting provider."
+      },
+      "retention": {
+        "title": "Retention",
+        "text": "Behaviour events — 90 days, then anonymised. Account — until you delete it. Orders — for the statutory accounting period."
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": "Access, rectification, account deletion (the Account page), data portability, withdrawing consent at any time (the “Cookie settings” link in the footer), and lodging a complaint with a supervisory authority (UODO or the Ukrainian Parliament Commissioner for Human Rights)."
+      },
+      "storage": {
+        "title": "Cookies and localStorage",
+        "name": "Name",
+        "purpose": "Purpose",
+        "category": "Category",
+        "necessary": "Strictly necessary",
+        "items": {
+          "refresh_token": "Keeps you signed in (httpOnly, 30 days).",
+          "cartSession": "Identifies a guest cart; with analytics consent, also behaviour events.",
+          "consent": "Remembers your consent choice.",
+          "language": "Remembers the interface language.",
+          "currency": "Remembers the price display currency."
+        }
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "For data questions write to privacy@tndc.example."
+      }
+    },
     "consent": {
-      "title": "Personalisation",
-      "text": "We can remember which jewellery you view to show you similar pieces. We don't do this without your consent.",
+      "title": "Cookies and personalisation",
+      "text": "Essential data keeps sign-in and the cart working. Analytics and marketing are only switched on with your consent.",
       "privacyLink": "Privacy policy",
-      "accept": "I agree",
-      "decline": "Decline",
+      "acceptAll": "Accept all",
+      "declineAll": "Reject all",
+      "customize": "Customise",
+      "save": "Save choice",
+      "close": "Close",
+      "necessary": "Essential",
+      "necessaryHint": "Sign-in, cart, language and your consent choice. Always on.",
+      "analytics": "Analytics and personalisation",
+      "analyticsHint": "We remember viewed items and favourites to suggest similar jewellery.",
+      "marketing": "Marketing",
+      "marketingHint": "Emails about new arrivals and discounts.",
+      "accountMarketing": "Send me emails about new arrivals and discounts",
       "accountToggle": "Allow collecting browsing data for personal recommendations",
       "withdrawNote": "You can withdraw consent at any time; data already collected will be anonymised.",
       "saveError": "Could not save. Please try again."
@@ -616,10 +1015,10 @@
     },
     "auth": {
       "login": {
-        "title": "Login",
+        "title": "Log in",
         "subtitle": "Glad to see you again",
         "password": "Password",
-        "submit": "Login",
+        "submit": "Log in",
         "submitting": "Signing in…",
         "noAccount": "Don't have an account?",
         "signUp": "Sign up",
@@ -640,7 +1039,7 @@
         "submit": "Sign up",
         "submitting": "Registering…",
         "haveAccount": "Already have an account?",
-        "signIn": "Login",
+        "signIn": "Log in",
         "passwordMismatch": "Passwords do not match",
         "invalidPhone": "Invalid phone number format. Example: +380501234567",
         "doneTitle": "Check your email",
@@ -653,7 +1052,7 @@
         "submit": "Send link",
         "submitting": "Sending…",
         "rememberedPassword": "Remembered your password?",
-        "signIn": "Login",
+        "signIn": "Log in",
         "doneTitle": "Check your email",
         "doneSubtitle": "If this email is registered, a password reset link has been sent to it.",
         "toLogin": "Go to login"
@@ -672,7 +1071,7 @@
         "title": "Email verification",
         "checking": "Checking token…",
         "success": "Email verified successfully.",
-        "signIn": "Login",
+        "signIn": "Log in",
         "toLogin": "Go to login",
         "missingToken": "Verification token is missing from the link."
       }

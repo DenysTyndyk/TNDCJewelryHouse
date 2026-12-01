@@ -34,6 +34,7 @@ TableGroup catalog {
   product_variants
   variant_prices
   price_history
+  exchange_rates
   product_images
   gemstones
   product_gemstones
@@ -358,6 +359,16 @@ Table price_history {
   Note: 'Historical price log for sale-price audit and analytics'
 }
 
+Table exchange_rates {
+  currency Currency [pk, note: 'never UAH (check)']
+  rate_to_uah decimal(12,4) [not null, note: 'UAH per 1 unit of currency; > 0']
+  source varchar(10) [not null, note: 'manual | nbu']
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [null, ref: > users.id, note: 'ON DELETE SET NULL']
+
+  Note: 'D9: admin-set display rates. Prices, carts, orders and payments stay in UAH'
+}
+
 Table email_verification_tokens {
   id bigint [pk, increment]
   user_id bigint [not null, ref: > users.id]
@@ -457,6 +468,7 @@ Enum Currency {
   UAH
   PLN
   USD
+  EUR
 }
 
 Enum MetalType {

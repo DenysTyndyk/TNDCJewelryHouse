@@ -79,7 +79,7 @@ def update_preferences(payload: PreferencesUpdate, user = Depends(get_current_us
 
 @router.patch("/me/consents", response_model=UserResponse)
 def update_consents(payload: ConsentsUpdate, user = Depends(get_current_user), db: Session = Depends(get_db)):
-    return auth_service.set_analytics_consent(db, user, payload.analytics)
+    return auth_service.set_consents(db, user, payload.analytics, payload.marketing)
 
 @router.get("/verify-email", response_model=MessageResponse)
 @limiter.limit("10/minute")

@@ -39,7 +39,7 @@ class InsufficientStockError(CartError):
 
 def _require_identity(user_id: int | None, session_token: str | None) -> None:
     if user_id is None and not session_token:
-        raise ValueError("cart owner is require: user_id or session token")
+        raise ValueError("cart owner is required: user_id or session token")
 
 def _check_quantity(quantity: int, available: int) -> None:
     limit = min(max(available,0), MAX_LINE_QUANTITY)

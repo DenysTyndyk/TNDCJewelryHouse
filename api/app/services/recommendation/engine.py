@@ -7,7 +7,7 @@ from app.repositories import recommendation_repository as repo
 from app.services.recommendation import behavior, content_based, hybrid, popularity, rules
 from app.repositories import search_repository
 from app.services.search.service import rrf
-
+from app.repositories import favorite_repository
 EVENT_TYPES = list(behavior.EVENT_WEIGHTS)
 
 
@@ -32,6 +32,7 @@ def similar(
     user_id: int | None,
     session_token: str | None,
     source: str | None = None,
+    tracking: bool = False,
 ) -> tuple[str, list[int]]:
     """source: "cbf" | "vector" | "hybrid"; None means settings.similar_source."""
     source = source or settings.similar_source
@@ -54,6 +55,12 @@ def similar(
     else:  # cbf requested, or embeddings not built yet
         algorithm, ranked = "content", cbf()
 
+    fav_ids = _favorite_ids(db, user_id, tracking)
+    if fav_ids:
+        affinity = _favorite_affinity(fav_ids, content_based.build_vectors(features))
+        by_favorites = sorted((p for p in affinity if p not in fav_ids), key=affinity.get, reverse=True)
+        ranked = [(pid, 0.0) for pid in rrf([[pid for pid, _ in ranked], by_favorites], k=settings.search_rrf_k)]
+
     purchased = repo.purchased_product_ids(db, user_id=user_id, session_token=session_token)
     picked = rules.apply_rules(
         ranked,
@@ -75,10 +82,13 @@ def _rank(db: Session, *, user_id: int | None, session_token: str | None, tracki
 
     events = []
     if tracking:
-        events = repo.user_events_for(db,user_id=user_id,session_token=session_token,since=now - timedelta(days=settings.reco_history_days),event_types=EVENT_TYPES)
-    if events:
+        events = repo.user_events_for(db, user_id=user_id, session_token=session_token,
+                                      since=now - timedelta(days=settings.reco_history_days),
+                                      event_types=EVENT_TYPES)
+    fav_ids = _favorite_ids(db, user_id, tracking)
+    if events or fav_ids:
         algorithm = "hybrid"
-        weights = behavior.score(events,now,settings.reco_decay_lambda)
+        weights = behavior.score(events, now, settings.reco_decay_lambda)
         vectors = content_based.build_vectors(features)
         profile = content_based.profile_vector(weights, vectors)
         ranked = hybrid.combine(
@@ -87,20 +97,22 @@ def _rank(db: Session, *, user_id: int | None, session_token: str | None, tracki
             content={pid: content_based.cosine(profile, v) for pid, v in vectors.items()},
             popularity=pop,
             novelty=hybrid.novelty(published_at),
+            favorites=_favorite_affinity(fav_ids, vectors) if fav_ids else None,
             a=settings.reco_weight_behavior,
             b=settings.reco_weight_content,
             c=settings.reco_weight_popularity,
             d=settings.reco_weight_novelty,
-    )
-    else :
+            e=settings.reco_weight_favorites,
+        )
+    else:
         algorithm = "popularity"
         ranked = sorted(((pid, pop.get(pid, 0.0)) for pid in categories), key=lambda p: p[1], reverse=True)
-    return algorithm, ranked, features, categories
+    return algorithm, ranked, features, categories, fav_ids
 
 def for_you(
     db: Session, *, user_id: int | None, session_token: str | None, tracking: bool
 ) -> tuple[str, list[int]]:
-    algorithm, ranked, features, categories = _rank(
+    algorithm, ranked, features, categories, fav_ids = _rank(
         db, user_id=user_id, session_token=session_token, tracking=tracking
     )
     picked = rules.apply_rules(
@@ -109,7 +121,8 @@ def for_you(
         exclude=(
             repo.purchased_product_ids(db, user_id=user_id, session_token=session_token)
             | repo.cart_product_ids(db, user_id=user_id, session_token=session_token)
-        ),        
+            | fav_ids  # decision 4: favourites live on /favorites, not in "For you"
+        ),
         category=categories,
         limit=settings.reco_limit,
         max_per_category=settings.reco_max_per_category,
@@ -120,7 +133,7 @@ def ranking(
     db: Session, *, user_id: int | None, session_token: str | None, tracking: bool
 ) -> tuple[str, list[int]]:
     """Personal order for catalog sort=recommended; no limit or rules, the catalog filters apply instead."""
-    algorithm, ranked, _, _ = _rank(db, user_id=user_id, session_token=session_token, tracking=tracking)
+    algorithm, ranked, _, _, _ = _rank(db, user_id=user_id, session_token=session_token, tracking=tracking)
     return algorithm, [pid for pid, _ in ranked]
 
 def recently_viewed(
@@ -149,3 +162,13 @@ def cached(db: Session, context: str, user_id: int | None, session_token: str | 
     algorithm, ids = compute()
     repo.cache_put(db, key, owner, algorithm, ids, settings.reco_cache_ttl_seconds)
     return algorithm, ids
+
+def _favorite_ids(db: Session, user_id: int | None, tracking: bool) -> set[int]:
+    if not tracking or user_id is None:
+        return set()
+    return set(favorite_repository.list_product_ids(db, user_id))
+
+
+def _favorite_affinity(fav_ids: set[int], vectors) -> dict[int, float]:
+    profile = content_based.profile_vector({pid: 1.0 for pid in fav_ids}, vectors)
+    return {pid: content_based.cosine(profile, v) for pid, v in vectors.items()}

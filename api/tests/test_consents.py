@@ -13,34 +13,39 @@ def _user(db_session, with_profile=True):
     return user, {"Authorization": f"Bearer {create_access_token(user.id, 'User')}"}
 
 
+def _patch(client, h, analytics, marketing=False):
+    return client.patch("/auth/me/consents", headers=h, json={"analytics": analytics, "marketing": marketing})
+
+
 def test_consent_defaults_to_false(client, db_session):
     _, h = _user(db_session)
-    assert client.get("/auth/me", headers=h).json()["consent_analytics"] is False
+    me = client.get("/auth/me", headers=h).json()
+    assert me["consent_analytics"] is False and me["consent_marketing"] is False
 
 
 def test_grant_consent_persists_and_sets_timestamp(client, db_session):
     user, h = _user(db_session)
-    r = client.patch("/auth/me/consents", headers=h, json={"analytics": True})
+    r = _patch(client, h, True)
     assert r.status_code == 200 and r.json()["consent_analytics"] is True
     assert repo.get_profile(db_session, user.id).consent_updated_at is not None
 
 
 def test_repeated_same_value_keeps_timestamp(client, db_session):
     user, h = _user(db_session)
-    client.patch("/auth/me/consents", headers=h, json={"analytics": True})
+    _patch(client, h, True)
     first = repo.get_profile(db_session, user.id).consent_updated_at
-    client.patch("/auth/me/consents", headers=h, json={"analytics": True})
+    _patch(client, h, True)
     db_session.expire_all()
     assert repo.get_profile(db_session, user.id).consent_updated_at == first
 
 
 def test_withdrawal_anonymises_events(client, db_session):
     user, h = _user(db_session)
-    client.patch("/auth/me/consents", headers=h, json={"analytics": True})
+    _patch(client, h, True)
     db_session.add(UserEvent(user_id=user.id, session_token="s" * 32, event_type=EventType.CategoryView))
     db_session.flush()
 
-    client.patch("/auth/me/consents", headers=h, json={"analytics": False})
+    _patch(client, h, False)
 
     db_session.expire_all()
     assert db_session.query(UserEvent).filter_by(user_id=user.id).count() == 0
@@ -49,13 +54,45 @@ def test_withdrawal_anonymises_events(client, db_session):
 
 def test_consent_creates_missing_profile(client, db_session):
     _, h = _user(db_session, with_profile=False)
-    assert client.patch("/auth/me/consents", headers=h, json={"analytics": True}).json()["consent_analytics"] is True
+    assert _patch(client, h, True).json()["consent_analytics"] is True
 
 
 def test_consent_requires_token_and_bool(client, db_session):
-    assert client.patch("/auth/me/consents", json={"analytics": True}).status_code == 401
+    assert client.patch("/auth/me/consents", json={"analytics": True, "marketing": False}).status_code == 401
     _, h = _user(db_session)
-    assert client.patch("/auth/me/consents", headers=h, json={"analytics": "yes"}).status_code == 422
+    assert client.patch(
+        "/auth/me/consents", headers=h, json={"analytics": "yes", "marketing": False}
+    ).status_code == 422
+
+
+def test_marketing_is_required(client, db_session):
+    _, h = _user(db_session)
+    assert client.patch("/auth/me/consents", headers=h, json={"analytics": True}).status_code == 422
+
+
+def test_me_returns_marketing(client, db_session):
+    _, h = _user(db_session)
+    assert _patch(client, h, False, marketing=True).json()["consent_marketing"] is True
+    assert client.get("/auth/me", headers=h).json()["consent_marketing"] is True
+
+
+def test_marketing_only_change_keeps_events(client, db_session):
+    user, h = _user(db_session)
+    _patch(client, h, True)
+    db_session.add(UserEvent(user_id=user.id, session_token="m" * 32, event_type=EventType.CategoryView))
+    db_session.flush()
+
+    _patch(client, h, True, marketing=True)
+
+    db_session.expire_all()
+    assert db_session.query(UserEvent).filter_by(user_id=user.id).count() == 1
+
+
+def test_first_decline_records_decision(client, db_session):
+    user, h = _user(db_session)
+    _patch(client, h, False)
+    db_session.expire_all()
+    assert repo.get_profile(db_session, user.id).consent_updated_at is not None  # banner won't come back
 
 
 def test_tracking_allowed_rule(db_session):

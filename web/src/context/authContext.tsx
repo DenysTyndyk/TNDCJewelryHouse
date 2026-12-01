@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import * as authApi from "../api/authApi";
-import type { AuthContextValue, AuthResult, Locale, User } from '../types';
+import type { AuthContextValue, AuthResult, Consents, Locale, User } from '../types';
 import { useLanguage } from './languageContext';
 import { getCartSession, clearCartSession } from "../api/cartApi";
 
@@ -26,10 +26,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       .catch(() => { /* the UI already switched; saving is best effort */ });
   }
 
-  // Unlike the language, consent is not best effort: on failure the UI keeps the old state.
-  async function setAnalyticsConsent(granted: boolean) {
+  async function setConsents(consents: Consents) {
     if (!accessToken) return;
-    setUser(await authApi.updateConsents(accessToken, granted));
+    setUser(await authApi.updateConsents(accessToken, consents));
   }
 
   useEffect(() => {
@@ -76,7 +75,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ user, accessToken, loading, signIn, signUp, signOut, changeLanguage, setAnalyticsConsent }}>
+    <AuthContext.Provider value={{ user, accessToken, loading, signIn, signUp, signOut, changeLanguage, setConsents }}>
       {children}
     </AuthContext.Provider>
   );

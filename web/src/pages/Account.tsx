@@ -4,21 +4,22 @@ import { useAuth } from '../context';
 import { useLanguage } from '../context/languageContext';
 import { useTracking } from '../context/trackingContext';
 import { listOrders } from '../api/orderApi';
-import type { Order } from '../types';
+import type { Consents, Order } from '../types';
 import '../styles/site.css';
 
 function Account() {
   const { user, loading, signOut, accessToken } = useAuth();
   const { t, language } = useLanguage();
-  const { consent, setConsent } = useTracking();
+  const { consents, setConsents } = useTracking();
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [consentError, setConsentError] = useState<string | null>(null);
 
   // Withdrawing must be as easy as granting (RODO art. 7(3)): one checkbox, no confirmation.
-  async function toggleConsent(granted: boolean) {
+  async function toggleConsent(key: keyof Consents, checked: boolean) {
     setConsentError(null);
+    const current = consents ?? { analytics: false, marketing: false };
     try {
-      await setConsent(granted ? 'granted' : 'denied');
+      await setConsents({ ...current, [key]: checked });
     } catch {
       setConsentError(t('consent.saveError'));
     }
@@ -75,10 +76,18 @@ function Account() {
           <label className="catalog-filters__check">
             <input
               type="checkbox"
-              checked={consent === 'granted'}
-              onChange={(e) => toggleConsent(e.target.checked)}
+              checked={consents?.analytics ?? false}
+              onChange={(e) => toggleConsent('analytics', e.target.checked)}
             />
             {t('consent.accountToggle')}
+          </label>
+          <label className="catalog-filters__check">
+            <input
+              type="checkbox"
+              checked={consents?.marketing ?? false}
+              onChange={(e) => toggleConsent('marketing', e.target.checked)}
+            />
+            {t('consent.accountMarketing')}
           </label>
           <p className="auth-card__subtitle">{t('consent.withdrawNote')}</p>
           {consentError && <p role="alert">{consentError}</p>}

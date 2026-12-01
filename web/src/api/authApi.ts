@@ -1,3 +1,5 @@
+import type { Consents } from "../types";
+
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
 function extractErrorMessage(data: any, fallback: string): string {
@@ -15,7 +17,9 @@ export async function request(path: string, options: RequestInit={}, onResponse?
     const res = await fetch(`${API_URL}${path}`,{
         ...options,
         credentials: 'include',
-        headers: {'Content-Type': 'application/json', ...options.headers},
+        headers: options.body instanceof FormData
+            ? options.headers
+            : {'Content-Type': 'application/json', ...options.headers},
     });
     onResponse?.(res);
     const data = await res.json().catch(() => null);
@@ -68,11 +72,11 @@ export function updatePreferences(accessToken: string, preferredLanguage: string
   });
 }
 
-export function updateConsents(accessToken: string, analytics: boolean) {
+export function updateConsents(accessToken: string, consents: Consents) {
   return request('/auth/me/consents', {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${accessToken}` },
-    body: JSON.stringify({ analytics }),
+    body: JSON.stringify(consents),
   });
 }
 

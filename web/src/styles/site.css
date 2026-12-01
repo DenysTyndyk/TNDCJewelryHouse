@@ -442,15 +442,6 @@ p {
   animation: pulse-glow 8s var(--ease-out) infinite alternate;
 }
 
-.hero__ornament {
-  position: absolute;
-  right: 8%;
-  top: 18%;
-  width: min(42vw, 420px);
-  opacity: 0.92;
-  animation: float-soft 7s var(--ease-out) infinite alternate;
-}
-
 .hero__content {
   position: relative;
   z-index: 1;
@@ -609,31 +600,32 @@ p {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   background: transparent;
-  color: var(--color-gold-mid);
+  color: var(--color-text);
   cursor: pointer;
   transition:
-    color var(--transition),
-    border-color var(--transition),
-    background var(--transition),
+    opacity var(--transition),
     transform var(--transition) var(--ease-out);
 }
 
 .add-to-cart-btn:hover {
-  color: var(--color-deep-black);
-  border-color: transparent;
-  background: var(--gradient-gold);
+  opacity: 0.7;
   transform: translateY(-1px);
 }
 
 .add-to-cart-btn:focus-visible {
-  outline: 2px solid var(--color-gold-light);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
 .add-to-cart-btn:active {
   transform: translateY(0);
+}
+
+/* Auto margin pushes the heart next to the cart icon instead of the row's middle. */
+.product__price-row .favorite-btn {
+  margin-left: auto;
 }
 
 .product__cat {
@@ -1152,15 +1144,6 @@ p {
   }
 }
 
-@keyframes float-soft {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-12px);
-  }
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -1293,8 +1276,6 @@ p {
     align-self: center;
     margin-top: var(--space-2);
     padding: var(--space-3) var(--space-5);
-    border: 1px solid var(--color-border-strong);
-    background: color-mix(in srgb, var(--color-bg-elevated) 70%, transparent);
   }
 
   @keyframes nav-dropdown-in {
@@ -1306,11 +1287,6 @@ p {
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  .hero__ornament {
-    opacity: 0.45;
-    right: -8%;
   }
 }
 
@@ -1566,10 +1542,173 @@ padding-right: 1em ;
   color: var(--color-accent);
 }
 
+/* One row of equal buttons on desktop, a column on phones (no ragged wrapping). */
 .consent-banner__actions {
   display: flex;
   gap: var(--space-2);
-  justify-content: flex-end;
-  flex-wrap: wrap;
   margin-top: var(--space-3);
 }
+
+.consent-banner__actions .btn {
+  flex: 1 1 0;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+}
+
+@media (max-width: 576px) {
+  .consent-banner__actions {
+    flex-direction: column;
+  }
+}
+.consent-banner {
+  animation: consent-slide-up 0.3s ease-out;
+}
+
+@keyframes consent-slide-up {
+  from { transform: translateY(120%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-banner { animation: none; }
+}
+
+.consent-banner__title {
+  font-size: var(--text-base);
+  margin: 0 0 var(--space-2);
+}
+
+.consent-banner__options {
+  border: 0;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.consent-banner__options label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.consent-banner__hint {
+  margin: 0 0 var(--space-2) var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.footer-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* —— Admin —— */
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.admin-row .field {
+  flex: 1 1 9rem;
+}
+
+.admin-card {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.admin-card .admin-card {
+  margin-top: 0;
+  background: var(--color-bg-soft);
+}
+
+.admin-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.admin-check input {
+  width: auto;
+}
+
+.admin-hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table th {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.admin-table input {
+  width: 9rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--color-warm-white);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.admin-table img,
+.admin-preview {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+}
+
+.admin-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-4);
+}
+
+.admin-image {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.admin-image img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.favorite-btn {
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  color: inherit;
+  cursor: pointer;
+}
+.favorite-btn.is-active { color: #b3261e; }
+.favorite-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

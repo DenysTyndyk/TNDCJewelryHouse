@@ -31,6 +31,9 @@ class UserResponse(BaseModel):
     consent_analytics: bool = False
     # None = the account never decided (frontend shows the banner); set = the decision is final.
     consent_updated_at: datetime | None = None
+    consent_analytics: bool = False
+    consent_marketing: bool = False
+
     model_config = {
         "from_attributes": True,
     }
@@ -40,6 +43,7 @@ class PreferencesUpdate(BaseModel):
 
 class ConsentsUpdate(BaseModel):
     analytics: StrictBool 
+    marketing: StrictBool
 
 class MessageResponse(BaseModel):
     message: str

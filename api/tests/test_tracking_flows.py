@@ -100,7 +100,7 @@ def test_me_exposes_consent_decision_time(client, db_session):
     h = {"Authorization": f"Bearer {create_access_token(user.id, 'User')}"}
 
     assert client.get("/auth/me", headers=h).json()["consent_updated_at"] is None  # never decided → banner
-    client.patch("/auth/me/consents", headers=h, json={"analytics": True})
+    client.patch("/auth/me/consents", headers=h, json={"analytics": True, "marketing": False})
     me = client.get("/auth/me", headers=h).json()
     assert me["consent_analytics"] is True and me["consent_updated_at"] is not None
 
