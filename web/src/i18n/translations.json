@@ -88,6 +88,7 @@
       "forYou": "Рекомендовано для вас",
       "similar": "Схожі товари",
       "recent": "Нещодавно переглянуті",
+      "popular": "Популярні товари",
       "alsoViewed": "Інші також переглядали"
     },
     "search": {
@@ -96,6 +97,12 @@
       "label": "Пошук",
       "prompt": "Введіть запит у полі пошуку",
       "empty": "За цим запитом нічого не знайдено",
+      "recent": "Нещодавні пошуки",
+      "saved": "Збережені пошуки",
+      "save": "Зберегти пошук",
+      "unsave": "Прибрати зі збережених",
+      "forget": "Прибрати з історії",
+      "historyError": "Не вдалося оновити історію пошуку",
       "found": "Знайдено",
       "mode": "Режим",
       "modes": { "hybrid": "гібридний", "semantic": "семантичний", "lexical": "за словами" }
@@ -252,7 +259,9 @@
       "title": "Акаунт",
       "signOut": "Вийти",
       "orders": "Мої замовлення",
-      "noOrders": "Замовлень поки немає"
+      "noOrders": "Замовлень поки немає",
+      "homeTitle": "Що показувати на головній",
+      "homeSaveError": "Не вдалося зберегти налаштування"
     },
     "checkout": {
       "eyebrow": "Оформлення",
@@ -453,6 +462,7 @@
       "forYou": "Polecane dla Ciebie",
       "similar": "Podobne produkty",
       "recent": "Ostatnio przeglądane",
+      "popular": "Popularne produkty",
       "alsoViewed": "Inni oglądali też"
     },
     "search": {
@@ -461,6 +471,12 @@
       "label": "Szukaj",
       "prompt": "Wpisz zapytanie w polu wyszukiwania",
       "empty": "Brak wyników dla tego zapytania",
+      "recent": "Ostatnie wyszukiwania",
+      "saved": "Zapisane wyszukiwania",
+      "save": "Zapisz wyszukiwanie",
+      "unsave": "Usuń z zapisanych",
+      "forget": "Usuń z historii",
+      "historyError": "Nie udało się zaktualizować historii wyszukiwania",
       "found": "Znaleziono",
       "mode": "Tryb",
       "modes": { "hybrid": "hybrydowy", "semantic": "semantyczny", "lexical": "po słowach" }
@@ -617,7 +633,9 @@
       "title": "Konto",
       "signOut": "Wyloguj się",
       "orders": "Moje zamówienia",
-      "noOrders": "Nie masz jeszcze zamówień"
+      "noOrders": "Nie masz jeszcze zamówień",
+      "homeTitle": "Co pokazywać na stronie głównej",
+      "homeSaveError": "Nie udało się zapisać ustawień"
     },
     "checkout": {
       "eyebrow": "Zamówienie",
@@ -818,6 +836,7 @@
       "forYou": "Recommended for you",
       "similar": "Similar products",
       "recent": "Recently viewed",
+      "popular": "Popular products",
       "alsoViewed": "Others also viewed"
     },
     "search": {
@@ -826,6 +845,12 @@
       "label": "Search",
       "prompt": "Type a query in the search field",
       "empty": "Nothing found for this query",
+      "recent": "Recent searches",
+      "saved": "Saved searches",
+      "save": "Save search",
+      "unsave": "Remove from saved",
+      "forget": "Remove from history",
+      "historyError": "Could not update search history",
       "found": "Found",
       "mode": "Mode",
       "modes": { "hybrid": "hybrid", "semantic": "semantic", "lexical": "keyword" }
@@ -982,7 +1007,9 @@
       "title": "Account",
       "signOut": "Sign out",
       "orders": "My orders",
-      "noOrders": "No orders yet"
+      "noOrders": "No orders yet",
+      "homeTitle": "What to show on the home page",
+      "homeSaveError": "Could not save the settings"
     },
     "checkout": {
       "eyebrow": "Checkout",

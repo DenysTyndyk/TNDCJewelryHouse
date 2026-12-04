@@ -19,7 +19,6 @@ function Header() {
   const location = useLocation();
 
   const navLinks: { to: string; label: string; end?: boolean }[] = [
-    { to: '/', label: t('header.home'), end: true },
     { to: '/categories', label: t('header.categories') },
     { to: '/about', label: t('header.about') },
     { to: '/contact', label: t('header.contact') },

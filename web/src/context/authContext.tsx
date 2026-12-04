@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import * as authApi from "../api/authApi";
-import type { AuthContextValue, AuthResult, Consents, Locale, User } from '../types';
+import type { AuthContextValue, AuthResult, Consents, HomeSections, Locale, User } from '../types';
 import { useLanguage } from './languageContext';
 import { getCartSession, clearCartSession } from "../api/cartApi";
 
@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   function changeLanguage(lang: Locale) {
     setLanguage(lang);
     if (!accessToken) return; // guests keep the choice in localStorage only
-    authApi.updatePreferences(accessToken, lang)
+    authApi.updatePreferences(accessToken, { preferred_language: lang })
       .then((me) => setUser(me))
       .catch(() => { /* the UI already switched; saving is best effort */ });
   }
@@ -29,6 +29,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   async function setConsents(consents: Consents) {
     if (!accessToken) return;
     setUser(await authApi.updateConsents(accessToken, consents));
+  }
+
+  async function setHomeSections(sections: HomeSections) {
+    if (!accessToken) return;
+    setUser(await authApi.updatePreferences(accessToken, sections));
   }
 
   useEffect(() => {
@@ -75,7 +80,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ user, accessToken, loading, signIn, signUp, signOut, changeLanguage, setConsents }}>
+    <AuthContext.Provider value={{ user, accessToken, loading, signIn, signUp, signOut, changeLanguage, setConsents, setHomeSections }}>
       {children}
     </AuthContext.Provider>
   );

@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import ItemCard from '../components/ItemCard/ItemCard';
 import CatalogFilters, { type PanelFilters } from '../components/CatalogFilters';
 import { toItem } from '../api/catalogApi';
+import SearchHistory from '../components/SearchHistory';
 import { searchProducts } from '../api/searchApi';
 import { useAuth } from '../context/authContext';
 import { useLanguage } from '../context/languageContext';
@@ -32,7 +33,6 @@ function Search() {
   const [modeUsed, setModeUsed] = useState<SearchMode | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
   useEffect(() => {
     if (!q) {
       setItems([]);
@@ -97,6 +97,7 @@ function Search() {
           <CatalogFilters filters={filters} onChange={update} onReset={() => setFilters(NO_FILTERS)} showSort={false} query={q} onSearch={changeQuery} />
 
           {!q && <p>{t('search.prompt')}</p>}
+          {!q && <SearchHistory onPick={changeQuery} />}
           {loading && <p>{t('product.loading')}</p>}
           {error && <p role="alert">{error}</p>}
           {q && !loading && !error && items.length === 0 && <p>{t('search.empty')}</p>}

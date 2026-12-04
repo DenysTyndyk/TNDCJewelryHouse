@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import ItemCard from '../components/ItemCard/ItemCard';
 import CatalogFilters, { type PanelFilters } from '../components/CatalogFilters';
+import SearchHistory from '../components/SearchHistory';
 import { listCategories, listProducts, toItem } from '../api/catalogApi';
 import { searchProducts } from '../api/searchApi';
 import { listRecommendedProducts } from '../api/recoApi';
@@ -116,6 +117,7 @@ function Categories() {
             query={q}
             onSearch={setQ}
           />
+          {!q && <SearchHistory onPick={setQ} />}
 
           {loading && <p>{t('product.loading')}</p>}
           {error && <p role="alert">{error}</p>}

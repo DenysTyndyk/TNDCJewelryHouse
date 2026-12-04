@@ -1,8 +1,9 @@
-from sqlalchemy import and_, func, select, text
+from sqlalchemy import and_, delete, func, select, text, update
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.models.telemetry import SearchQuery
+from app.models.telemetry import SavedSearch, SearchQuery
 from app.models.catalog import Product, ProductEmbedding, ProductTranslation
 from app.repositories.catalog_repository import IS_PUBLISHED
 
@@ -84,3 +85,64 @@ def suggest(db: Session, q: str, locale: str, limit: int) -> list:
         .limit(limit)
     )
     return db.execute(stmt).all()
+
+
+def _owned_by(user_id: int | None, session_token: str | None):
+    # A logged-in owner is matched by account: guest searches are linked to it at login.
+    if user_id is not None:
+        return SearchQuery.user_id == user_id
+    return SearchQuery.session_token == session_token
+
+
+def recent_queries(db: Session, *, user_id: int | None, session_token: str | None, limit: int) -> list[str]:
+    """Distinct query texts of one owner, most recently searched first."""
+    stmt = (
+        select(SearchQuery.query_text)
+        .where(_owned_by(user_id, session_token))
+        .group_by(SearchQuery.query_text)
+        # max(id) breaks ties: rows from one transaction share the same now()
+        .order_by(func.max(SearchQuery.created_at).desc(), func.max(SearchQuery.id).desc())
+        .limit(limit)
+    )
+    return list(db.scalars(stmt))
+
+
+def forget_query(db: Session, *, user_id: int | None, session_token: str | None, query_text: str) -> None:
+    """Remove a query from the owner's history by detaching it; analytics keep the anonymous rows."""
+    db.execute(
+        update(SearchQuery)
+        .where(_owned_by(user_id, session_token), SearchQuery.query_text == query_text)
+        .values(user_id=None, session_token=None)
+    )
+
+
+def list_saved(db: Session, user_id: int) -> list[SavedSearch]:
+    stmt = (
+        select(SavedSearch)
+        .where(SavedSearch.user_id == user_id)
+        .order_by(SavedSearch.created_at.desc(), SavedSearch.id.desc())
+    )
+    return list(db.scalars(stmt))
+
+
+def save_query(db: Session, user_id: int, query_text: str, limit: int) -> SavedSearch:
+    """Idempotent: saving the same text again returns the existing row. Keeps only the newest `limit`."""
+    db.execute(
+        insert(SavedSearch)
+        .values(user_id=user_id, query_text=query_text)
+        .on_conflict_do_nothing(index_elements=["user_id", "query_text"])
+    )
+    newest = (
+        select(SavedSearch.id)
+        .where(SavedSearch.user_id == user_id)
+        .order_by(SavedSearch.created_at.desc(), SavedSearch.id.desc())
+        .limit(limit)
+    )
+    db.execute(delete(SavedSearch).where(SavedSearch.user_id == user_id, SavedSearch.id.not_in(newest)))
+    return db.scalars(
+        select(SavedSearch).where(SavedSearch.user_id == user_id, SavedSearch.query_text == query_text)
+    ).one()
+
+
+def delete_saved(db: Session, user_id: int, saved_id: int) -> None:
+    db.execute(delete(SavedSearch).where(SavedSearch.id == saved_id, SavedSearch.user_id == user_id))

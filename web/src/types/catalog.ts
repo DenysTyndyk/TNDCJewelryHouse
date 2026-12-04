@@ -105,3 +105,8 @@ export interface SearchResponse {
   total: number;
   items: ProductListItem[];
 }
+
+export interface SavedSearch {
+  id: number;
+  query_text: string;
+}

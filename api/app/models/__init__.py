@@ -14,7 +14,7 @@ from app.models.catalog import (
 )
 from app.models.commerce import Cart, CartItem, Favorite, Order, OrderItem, Payment
 from app.models.logistics import ShippingMethod, UserAddress
-from app.models.telemetry import SearchQuery, UserEvent
+from app.models.telemetry import SavedSearch, SearchQuery, UserEvent
 from app.models.user import (
     EmailVerificationToken,
     PasswordResetToken,
@@ -28,6 +28,6 @@ __all__ = [
     "ExchangeRate", "Favorite", "Gemstone", "Order", "OrderItem",
     "PasswordResetToken", "Payment", "PriceHistory", "Product", "ProductEmbedding",
     "ProductGemstone", "ProductImage", "ProductTranslation", "ProductVariant",
-    "RefreshToken", "SearchQuery", "ShippingMethod", "User", "UserAddress",
+    "RefreshToken", "SavedSearch", "SearchQuery", "ShippingMethod", "User", "UserAddress",
     "UserEvent", "UserProfile", "VariantPrice",
 ]

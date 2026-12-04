@@ -1,4 +1,4 @@
-import type { Consents } from "../types";
+import type { Consents, HomeSections } from "../types";
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
@@ -64,11 +64,12 @@ export function me(accessToken: string) {
   return request('/auth/me', { headers: { Authorization: `Bearer ${accessToken}` } });
 }
 
-export function updatePreferences(accessToken: string, preferredLanguage: string) {
+// Partial update: only the fields sent are changed.
+export function updatePreferences(accessToken: string, changes: { preferred_language?: string } & HomeSections) {
   return request('/auth/me/preferences', {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${accessToken}` },
-    body: JSON.stringify({ preferred_language: preferredLanguage }),
+    body: JSON.stringify(changes),
   });
 }
 

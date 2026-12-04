@@ -72,3 +72,17 @@ class SearchQuery(Base):
         Index("ix_search_queries_session_token", "session_token"),
         Index("ix_search_queries_user_id", "user_id"),
     )
+
+
+class SavedSearch(Base):
+    """A query the user pinned; unlike search_queries it is never anonymized."""
+    __tablename__ = "saved_searches"
+
+    id: Mapped[bigint_pk]
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    query_text: Mapped[str] = mapped_column(String(500))
+    created_at: Mapped[created_at_col]
+
+    __table_args__ = (
+        Index("uq_saved_searches_user_query", "user_id", "query_text", unique=True),
+    )

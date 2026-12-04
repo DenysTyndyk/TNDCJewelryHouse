@@ -146,6 +146,25 @@ def recently_viewed(
         db, user_id=user_id, session_token=session_token, limit=settings.reco_limit
     )
 
+def popular(db: Session) -> tuple[str, list[int]]:
+    hit = repo.cache_get(db, "popular")
+    if hit:
+        return hit.algorithm, hit.product_ids
+    features = repo.load_product_features(db)
+    pop = _popularity(db, {f.id: f.published_at for f in features}, datetime.now(UTC))
+    ranked = sorted(pop.items(), key=lambda p: p[1], reverse=True)
+    picked = rules.apply_rules(
+        ranked,
+        available={f.id for f in features if f.available},
+        exclude=set(),
+        category={f.id: f.category_id for f in features},
+        limit=settings.reco_limit,
+        max_per_category=settings.reco_max_per_category,
+    )
+    ids = [pid for pid, _ in picked]
+    repo.cache_put(db, "popular", "global", "popularity", ids, settings.reco_cache_ttl_seconds)
+    return "popularity", ids
+
 def also_viewed(db: Session, product_id: int) -> tuple[str, list[int]]:
     since = datetime.now(UTC) - timedelta(days=settings.reco_history_days)
     return "co_view", repo.also_viewed(db, product_id, since=since, limit=settings.reco_limit)

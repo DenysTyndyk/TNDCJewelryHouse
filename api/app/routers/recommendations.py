@@ -48,12 +48,17 @@ def for_you(
     db: Session = Depends(get_db),
 ):
     tracking = telemetry_service.tracking_allowed(db, owner.user_id, x_tracking_consent)
-    # tracking is part of the key: a withdrawn consent must not keep serving the history-based list.
     algo, ids = engine.cached(
         db, f"for_you:{int(tracking)}", owner.user_id, owner.session_token,
         lambda: engine.for_you(db, user_id=owner.user_id, session_token=owner.session_token, tracking=tracking),
     )
     db.commit()
+    return RecommendationOut(algorithm=algo, items=catalog_service.product_cards(db, ids, owner.locale))
+
+@router.get("/popular", response_model=RecommendationOut, summary="Most popular products (same for everyone)")
+def popular(owner: CartOwner = Depends(get_cart_owner), db: Session = Depends(get_db)):
+    algo, ids = engine.popular(db)
+    db.commit()  
     return RecommendationOut(algorithm=algo, items=catalog_service.product_cards(db, ids, owner.locale))
 
 @router.get("/recently-viewed", response_model=RecommendationOut, summary="Products the owner viewed (needs consent)")

@@ -47,6 +47,10 @@ class UserProfile(Base):
     consent_marketing: Mapped[bool] = mapped_column(server_default=text("false"))
     consent_analytics: Mapped[bool] = mapped_column(server_default=text("false"))
     consent_updated_at: Mapped[Optional[datetime]]
+    # Personal sections on the home page; the user can hide them in the account.
+    show_home_for_you: Mapped[bool] = mapped_column(server_default=text("true"))
+    show_home_recent: Mapped[bool] = mapped_column(server_default=text("true"))
+    show_home_popular: Mapped[bool] = mapped_column(server_default=text("true"))
     created_at: Mapped[created_at_col]
     updated_at: Mapped[updated_at_col]
 

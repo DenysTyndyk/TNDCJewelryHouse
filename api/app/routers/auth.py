@@ -75,7 +75,8 @@ def me(user = Depends(get_current_user), db: Session = Depends(get_db)):
 
 @router.patch("/me/preferences", response_model=UserResponse)
 def update_preferences(payload: PreferencesUpdate, user = Depends(get_current_user), db: Session = Depends(get_db)):
-    return auth_service.set_preferred_language(db, user, payload.preferred_language)
+    # exclude_none: a null must not overwrite a NOT NULL column.
+    return auth_service.set_preferences(db, user, payload.model_dump(exclude_none=True))
 
 @router.patch("/me/consents", response_model=UserResponse)
 def update_consents(payload: ConsentsUpdate, user = Depends(get_current_user), db: Session = Depends(get_db)):

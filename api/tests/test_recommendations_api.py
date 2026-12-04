@@ -77,3 +77,15 @@ def test_for_you_excludes_cart_items(client, db_session):
     variant, _, _ = _setup(db_session)  # puts the ring into BUYER's active cart
     ids = [i["id"] for i in _get(client, "/recommendations/for-you", BUYER)["items"]]
     assert variant.product_id not in ids
+
+def test_popular_is_the_same_for_everyone(client, db_session):
+    hit = _product(db_session, "reco-api-popular")
+    _variant(db_session, hit, "RECO-API-POP", "1000.00", 5)
+    for _ in range(3):
+        _event(db_session, EventType.AddToCart, hit.id, 1)
+    db_session.flush()
+    guest = _get(client, "/recommendations/popular", GUEST_NEW, consent=False)
+    fan = _get(client, "/recommendations/popular", GUEST_FAN)
+    assert guest["algorithm"] == "popularity"
+    assert hit.id in [i["id"] for i in guest["items"]]
+    assert guest["items"] == fan["items"]

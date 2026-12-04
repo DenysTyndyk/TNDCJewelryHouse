@@ -18,6 +18,17 @@ class SuggestOut(BaseModel):
     name: str
 
 
+class SavedSearchIn(BaseModel):
+    q: str = Field(min_length=1, max_length=200, pattern=r"\S")
+
+
+class SavedSearchOut(BaseModel):
+    id: int
+    query_text: str
+
+    model_config = {"from_attributes": True}
+
+
 class SearchOut(BaseModel):
     mode_used: SearchMode
     total: int

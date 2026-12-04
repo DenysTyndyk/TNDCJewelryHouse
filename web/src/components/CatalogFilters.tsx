@@ -42,6 +42,11 @@ function CatalogFilters({ filters, onChange, onReset, showSort = true, query, on
     return () => { clearTimeout(timer); ctrl.abort(); };
   }, [text, language]);
 
+
+  useEffect(() => {
+    setText((prev) => (prev.trim() === query ? prev : query));
+  }, [query]);
+
   // Live search: fire once typing pauses, so "каблучка" is one request (and one search_queries row), not eight.
   // A single character is skipped: it matches nothing lexically and only costs an embedder call.
   useEffect(() => {
@@ -57,6 +62,13 @@ function CatalogFilters({ filters, onChange, onReset, showSort = true, query, on
     const q = text.trim();
     setHits([]);
     if (q !== query) onSearch(q);
+  };
+
+  const reset = () => {
+    setText('');
+    setHits([]);
+    if (query) onSearch('');
+    onReset();
   };
 
   return (
@@ -132,7 +144,7 @@ function CatalogFilters({ filters, onChange, onReset, showSort = true, query, on
           </select>
         </label>
       )}
-      <button className="filter" type="button" onClick={onReset}>{t('categories.panel.reset')}</button>
+      <button className="filter" type="button" onClick={reset}>{t('categories.panel.reset')}</button>
     </form>
   );
 }

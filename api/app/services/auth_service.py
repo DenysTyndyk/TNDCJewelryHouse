@@ -33,6 +33,9 @@ def get_me(db: Session, user: User) -> UserResponse:
         me.consent_analytics = profile.consent_analytics
         me.consent_updated_at = profile.consent_updated_at
         me.consent_marketing = profile.consent_marketing
+        me.show_home_for_you = profile.show_home_for_you
+        me.show_home_recent = profile.show_home_recent
+        me.show_home_popular = profile.show_home_popular
     return me
 
 def set_consents(db: Session, user: User, analytics: bool, marketing: bool) -> UserResponse:
@@ -58,11 +61,12 @@ def delete_account(db: Session, user: User, password: str) -> None:
     db.commit()
 
 
-def set_preferred_language(db: Session, user: User, language: str) -> UserResponse:
+def set_preferences(db: Session, user: User, changes: dict) -> UserResponse:
     profile = repo.get_profile(db, user.id)
-    if profile is None:  
+    if profile is None:
         profile = repo.create_user_profile(db, user.id, None, None)
-    profile.preferred_language = language
+    for field, value in changes.items():
+        setattr(profile, field, value)
     db.commit()
     return get_me(db, user)
 
@@ -164,6 +168,9 @@ def reset_password(db: Session, raw_token: str, new_password: str) -> None:
     if user is None:
         raise AuthError("Invalid or already used reset token")
     repo.update_password(db, user, hash_password(new_password))
+    # The reset proves mailbox ownership, so lift the lockout left by the forgotten-password attempts.
+    user.failed_login_attempts = 0
+    user.locked_until = None
     repo.revoke_all_for_user(db, user.id)
     db.commit()
 
