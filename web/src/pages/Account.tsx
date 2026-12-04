@@ -4,21 +4,31 @@ import { useAuth } from '../context';
 import { useLanguage } from '../context/languageContext';
 import { useTracking } from '../context/trackingContext';
 import { listOrders } from '../api/orderApi';
-import type { Order } from '../types';
+import type { Consents, HomeSections, Order } from '../types';
 import '../styles/site.css';
 
 function Account() {
-  const { user, loading, signOut, accessToken } = useAuth();
+  const { user, loading, signOut, accessToken, setHomeSections } = useAuth();
   const { t, language } = useLanguage();
-  const { consent, setConsent } = useTracking();
+  const { consents, setConsents } = useTracking();
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [consentError, setConsentError] = useState<string | null>(null);
+  const [homeError, setHomeError] = useState<string | null>(null);
 
-  // Withdrawing must be as easy as granting (RODO art. 7(3)): one checkbox, no confirmation.
-  async function toggleConsent(granted: boolean) {
-    setConsentError(null);
+  async function toggleHomeSection(key: keyof HomeSections, checked: boolean) {
+    setHomeError(null);
     try {
-      await setConsent(granted ? 'granted' : 'denied');
+      await setHomeSections({ [key]: checked });
+    } catch {
+      setHomeError(t('account.homeSaveError'));
+    }
+  }
+
+  async function toggleConsent(key: keyof Consents, checked: boolean) {
+    setConsentError(null);
+    const current = consents ?? { analytics: false, marketing: false };
+    try {
+      await setConsents({ ...current, [key]: checked });
     } catch {
       setConsentError(t('consent.saveError'));
     }
@@ -53,7 +63,7 @@ function Account() {
           <h1>{t('account.title')}</h1>
           <p className="auth-card__subtitle">{user.email}</p>
 
-          <h2>{t('account.orders')}</h2>
+          <h2 className="account-section__title">{t('account.orders')}</h2>
           {orders === null ? (
             <p>{t('account.loading')}</p>
           ) : orders.length === 0 ? (
@@ -71,19 +81,68 @@ function Account() {
             </ul>
           )}
 
-          <h2>{t('consent.title')}</h2>
-          <label className="catalog-filters__check">
-            <input
-              type="checkbox"
-              checked={consent === 'granted'}
-              onChange={(e) => toggleConsent(e.target.checked)}
-            />
-            {t('consent.accountToggle')}
-          </label>
-          <p className="auth-card__subtitle">{t('consent.withdrawNote')}</p>
-          {consentError && <p role="alert">{consentError}</p>}
+          <h2 className="account-section__title">{t('consent.title')}</h2>
+          <div className="settings-list">
+            <label className="settings-toggle">
+              <span>{t('consent.accountToggle')}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                className="switch"
+                checked={consents?.analytics ?? false}
+                onChange={(e) => toggleConsent('analytics', e.target.checked)}
+              />
+            </label>
+            <label className="settings-toggle">
+              <span>{t('consent.accountMarketing')}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                className="switch"
+                checked={consents?.marketing ?? false}
+                onChange={(e) => toggleConsent('marketing', e.target.checked)}
+              />
+            </label>
+          </div>
+          <p className="settings-note">{t('consent.withdrawNote')}</p>
+          {consentError && <p role="alert" className="settings-note">{consentError}</p>}
 
-          <button className="btn btn--ghost" style={{ width: '100%' }} onClick={signOut}>
+          <h2 className="account-section__title">{t('account.homeTitle')}</h2>
+          <div className="settings-list">
+            <label className="settings-toggle">
+              <span>{t('reco.forYou')}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                className="switch"
+                checked={user.show_home_for_you}
+                onChange={(e) => toggleHomeSection('show_home_for_you', e.target.checked)}
+              />
+            </label>
+            <label className="settings-toggle">
+              <span>{t('reco.recent')}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                className="switch"
+                checked={user.show_home_recent}
+                onChange={(e) => toggleHomeSection('show_home_recent', e.target.checked)}
+              />
+            </label>
+            <label className="settings-toggle">
+              <span>{t('reco.popular')}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                className="switch"
+                checked={user.show_home_popular}
+                onChange={(e) => toggleHomeSection('show_home_popular', e.target.checked)}
+              />
+            </label>
+          </div>
+          {homeError && <p role="alert" className="settings-note">{homeError}</p>}
+
+          <button className="btn btn--ghost account-signout" onClick={signOut}>
             {t('account.signOut')}
           </button>
         </div>

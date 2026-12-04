@@ -31,15 +31,27 @@ class UserResponse(BaseModel):
     consent_analytics: bool = False
     # None = the account never decided (frontend shows the banner); set = the decision is final.
     consent_updated_at: datetime | None = None
+    consent_analytics: bool = False
+    consent_marketing: bool = False
+    show_home_for_you: bool = True
+    show_home_recent: bool = True
+    show_home_popular: bool = True
+
     model_config = {
         "from_attributes": True,
     }
 
 class PreferencesUpdate(BaseModel):
-    preferred_language: Locale
+    """Partial update: omitted (or null) fields stay as they are."""
+    preferred_language: Locale | None = None
+    show_home_for_you: StrictBool | None = None
+    show_home_recent: StrictBool | None = None
+    show_home_popular: StrictBool | None = None
+
 
 class ConsentsUpdate(BaseModel):
     analytics: StrictBool 
+    marketing: StrictBool
 
 class MessageResponse(BaseModel):
     message: str

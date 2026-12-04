@@ -10,6 +10,8 @@ Project tndc_jewelry_house {
     every timestamp column is timestamptz;
     users.email is a unique index on lower(email), not a column UNIQUE; accounts are hard-deleted (RODO);
     child catalog/cart rows ON DELETE CASCADE, orders/order_items/payments ON DELETE RESTRICT.
+    full-text search uses config tndc_search (COPY = simple + unaccent on word/hword/hword_part, migration 0008); search_vector is built with it.
+
   '''
 }
 
@@ -32,6 +34,7 @@ TableGroup catalog {
   product_variants
   variant_prices
   price_history
+  exchange_rates
   product_images
   gemstones
   product_gemstones
@@ -77,6 +80,9 @@ Table user_profiles {
   consent_marketing boolean [not null, default: false]
   consent_analytics boolean [not null, default: false, note: 'opt-in for behaviour tracking (M5), separate purpose from consent_personal_data']
   consent_updated_at timestamp [null]
+  show_home_for_you boolean [not null, default: true, note: 'user can hide the "for you" section on the home page']
+  show_home_recent boolean [not null, default: true, note: 'user can hide the "recently viewed" section on the home page']
+  show_home_popular boolean [not null, default: true, note: 'user can hide the "popular" section on the home page']
   created_at timestamp [not null, default: `now()`]
   updated_at timestamp [not null, default: `now()`]
 }
@@ -356,6 +362,16 @@ Table price_history {
   Note: 'Historical price log for sale-price audit and analytics'
 }
 
+Table exchange_rates {
+  currency Currency [pk, note: 'never UAH (check)']
+  rate_to_uah decimal(12,4) [not null, note: 'UAH per 1 unit of currency; > 0']
+  source varchar(10) [not null, note: 'manual | nbu']
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [null, ref: > users.id, note: 'ON DELETE SET NULL']
+
+  Note: 'D9: admin-set display rates. Prices, carts, orders and payments stay in UAH'
+}
+
 Table email_verification_tokens {
   id bigint [pk, increment]
   user_id bigint [not null, ref: > users.id]
@@ -411,7 +427,25 @@ Table search_queries {
     user_id
   }
 }
-
+Table saved_searches {
+  id bigint [pk, increment]
+  user_id bigint [not null, ref: > users.id, note: 'ON DELETE CASCADE; RLS owner policy']
+  query_text varchar(500) [not null, note: 'normalized like search_queries.query_text']
+  created_at timestamp [not null, default: `now()`]
+  note: 'Queries pinned by the user; unlike search_queries never anonymized'
+  indexes {
+    (user_id, query_text) [unique]
+  }
+}
+Table recommendation_cache {
+  cache_key varchar(200) [pk, note: '"<context>|<owner>", e.g. "for_you:1|u42"']
+  owner_key varchar(140) [not null]
+  algorithm varchar(20) [not null]
+  product_ids "bigint[]" [not null]
+  expires_at timestamptz [not null]
+  indexes { owner_key
+            expires_at }
+}
 Enum EventType {
   ProductView
   CategoryView
@@ -447,6 +481,7 @@ Enum Currency {
   UAH
   PLN
   USD
+  EUR
 }
 
 Enum MetalType {

@@ -1,46 +1,64 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { sendEvents, type TrackEvent } from '../api/telemetryApi';
 import { useAuth } from './authContext';
+import type { Consents } from '../types';
 
 export type Consent = 'granted' | 'denied' | null; // null = not decided yet → show the banner
 
 type TrackingContextValue = {
-  consent: Consent;
+  consents: Consents | null;
   ready: boolean;
   canTrack: boolean;
+  settingsOpen: boolean;
+  openSettings: () => void;
+  closeSettings: () => void;
   setConsent: (value: 'granted' | 'denied') => Promise<void>;
   track: (event: TrackEvent) => void;
 };
 
-const CONSENT_KEY = 'trackingConsent';
+const CONSENT_VERSION = 1;
+const CONSENT_KEY = 'consent';
+const LEGACY_KEY = 'trackingConsent';
 const FLUSH_INTERVAL_MS = 10_000;
 const FLUSH_AT = 20;
-const MAX_BATCH = 50; // server limit
+const MAX_BATCH = 50;
 
-function readGuestConsent(): Consent {
+type StoredConsent = Consents & { version: number; decidedAt: string };
+function saveGuestConsents(value: Consents) {
+  const stored: StoredConsent = { ...value, version: CONSENT_VERSION, decidedAt: new Date().toISOString() };
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify(stored)); } catch { /* private mode: keep it for this tab */ }
+}
+function readGuestConsents(): Consents | null {
   try {
-    const v = localStorage.getItem(CONSENT_KEY);
-    return v === 'granted' || v === 'denied' ? v : null;
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy === 'granted' || legacy === 'denied') {
+      saveGuestConsents({ analytics: legacy === 'granted', marketing: false });
+      localStorage.removeItem(LEGACY_KEY);
+    }
+    const raw = localStorage.getItem(CONSENT_KEY);
+    if (!raw) return null;
+    const stored = JSON.parse(raw) as StoredConsent;
+    if (stored.version !== CONSENT_VERSION) return null;
+    return { analytics: stored.analytics === true, marketing: stored.marketing === true };
   } catch {
-    return null;
+    return null; 
   }
 }
 
 const TrackingContext = createContext<TrackingContextValue | undefined>(undefined);
 
-// shortcut: events still queued at sign-out are sent as guest events; flush before signOut if that matters.
 export const TrackingProvider = ({ children }: { children: React.ReactNode }) => {
-  const { user, accessToken, loading, setAnalyticsConsent } = useAuth();
-  const [guestConsent, setGuestConsent] = useState<Consent>(readGuestConsent);
+  const { user, accessToken, loading, setConsents: saveAccountConsents } = useAuth();
+  const [guestConsents, setGuestConsents] = useState<Consents | null>(readGuestConsents);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // Logged in: only the account's own decision counts. An account that never decided
-  // (no consent_updated_at) gets the banner again; a withdrawal on another device is respected.
-  const consent: Consent = user
-    ? user.consent_updated_at ? (user.consent_analytics ? 'granted' : 'denied') : null
-    : guestConsent;
-  const canTrack = !loading && consent === 'granted';
+  const consents: Consents | null = user
+    ? user.consent_updated_at ? { analytics: user.consent_analytics, marketing: user.consent_marketing } : null
+    : guestConsents;
+  const canTrack = !loading && consents?.analytics === true;
 
   const queue = useRef<TrackEvent[]>([]);
+
   const tokenRef = useRef(accessToken);
   tokenRef.current = accessToken; // the interval below must always use the current token
 
@@ -75,17 +93,22 @@ export const TrackingProvider = ({ children }: { children: React.ReactNode }) =>
     if (queue.current.length >= FLUSH_AT) flush();
   }, [canTrack, flush]);
 
-  async function setConsent(value: 'granted' | 'denied') {
+  async function setConsents(value: Consents) {
     if (user) {
-      await setAnalyticsConsent(value === 'granted');
-      return;
+      await saveAccountConsents(value);
+    } else {
+      saveGuestConsents(value);
+      setGuestConsents(value);
     }
-    try { localStorage.setItem(CONSENT_KEY, value); } catch { /* private mode: keep it for this tab */ }
-    setGuestConsent(value);
+    setSettingsOpen(false);
   }
 
   return (
-    <TrackingContext.Provider value={{ consent, ready: !loading, canTrack, setConsent, track }}>
+   <TrackingContext.Provider value={{
+      consents, ready: !loading, canTrack, settingsOpen, setConsents, track,
+      openSettings: () => setSettingsOpen(true),
+      closeSettings: () => setSettingsOpen(false),
+    }}>
       {children}
     </TrackingContext.Provider>
   );

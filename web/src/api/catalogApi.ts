@@ -1,5 +1,10 @@
 import { request } from './authApi';
-import type { CategoryNode,Item, Locale, ProductDetail, ProductFilters, ProductListItem, ProductPage } from '../types';
+import type { CategoryNode, ExchangeRate, Item, Locale, ProductDetail, ProductFilters, ProductListItem, ProductPage } from '../types';
+
+// D9 display-only rates; a currency without a row is not offered
+export function listExchangeRates(): Promise<ExchangeRate[]> {
+    return request('/exchange-rates');
+}
 
 export function toQuery(params: Record<string,unknown>): string{
     const qs = new URLSearchParams();

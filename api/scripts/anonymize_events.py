@@ -1,17 +1,19 @@
+from datetime import datetime, timedelta, timezone
+
+from app.core.config import settings
 from app.db.session import get_session
-from app.services import order_service
+from app.repositories import telemetry_repository
 
 
 def main() -> None:
+    cutoff = datetime.now(timezone.utc) - timedelta(days=settings.reco_history_days)
     session = get_session()
-    total = 0
     try:
-        while n := order_service.expire_stale_orders(session):
-            session.commit()
-            total += n
+        counts = telemetry_repository.anonymize_older_than(session, cutoff)
+        session.commit()
     finally:
         session.close()
-    print(f"Expired pending orders: {total}")
+    print(f"Anonymised before {cutoff:%Y-%m-%d}: {counts}")
 
 
 if __name__ == "__main__":

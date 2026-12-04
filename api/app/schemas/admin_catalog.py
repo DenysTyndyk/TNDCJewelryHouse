@@ -5,7 +5,7 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.enums import Currency, GemstoneType, MetalColor, MetalType
-from app.schemas.catalog import Locale
+from app.schemas.catalog import ImageOut, Locale
 
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"  # lowercase-kebab, safe for URLs
 
@@ -183,3 +183,47 @@ class ImageAdminOut(_Out):
     height: int | None
     is_primary: bool
     sort_order: int
+    url: str | None = None 
+
+class ImageUpdate(BaseModel):
+    is_primary: bool = False
+    sort_order: int = Field(default=0, ge=0)
+    alt_text: str | None = Field(default=None, max_length=255)  # null clears it
+
+
+# --- admin reads ---
+
+class ProductListItemOut(BaseModel):
+    id: int
+    slug: str
+    name: str | None              
+    category_id: int
+    published_at: datetime | None  
+    image: ImageOut | None
+    min_price_uah: Decimal | None   
+    stock_total: int
+
+
+class ProductListOut(BaseModel):
+    items: list[ProductListItemOut]
+    total: int
+    page: int
+    page_size: int
+
+
+class VariantDetailOut(VariantAdminOut):
+    prices: list[PriceOut]
+
+
+class ProductDetailOut(ProductAdminOut):
+    translations: list[ProductTranslationOut]
+    variants: list[VariantDetailOut]
+    images: list[ImageAdminOut]
+    gemstones: list[ProductGemstoneOut]
+
+
+class GemstoneAdminOut(_Out):
+    id: int
+    slug: str
+    name: str
+    kind: str | None

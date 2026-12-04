@@ -32,7 +32,7 @@ def get_current_user(
 
     user = repo.get_by_id(db, int(payload["sub"]))
     if user is None or user.status in BLOCKED_STATUSES:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found or inactivate")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found or inactive")
 
     return user
 

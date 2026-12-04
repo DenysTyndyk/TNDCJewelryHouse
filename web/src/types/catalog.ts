@@ -1,6 +1,6 @@
 export type Locale = 'uk' | 'pl' | 'en';
-export type SortOrder = 'newest' | 'price_asc' | 'price_desc' | 'popular';
-export type Currency = 'UAH' | 'PLN' | 'USD';
+export type SortOrder = 'newest' | 'price_asc' | 'price_desc' | 'popular' | 'recommended';
+export type Currency = 'UAH' | 'PLN' | 'USD' | 'EUR';
 export type MetalType = 'Gold' | 'Silver' | 'Platinum';
 export type MetalColor = 'White' | 'Yellow' | 'Rose' | 'Bicolor';
 
@@ -96,4 +96,17 @@ export interface ProductFilters {
   cursor?: string;
   limit?: number;
   locale?: Locale;
+}
+
+export type SearchMode = 'lexical' | 'semantic' | 'hybrid';
+
+export interface SearchResponse {
+  mode_used: SearchMode;
+  total: number;
+  items: ProductListItem[];
+}
+
+export interface SavedSearch {
+  id: number;
+  query_text: string;
 }

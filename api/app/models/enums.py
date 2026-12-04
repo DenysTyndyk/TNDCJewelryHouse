@@ -22,6 +22,7 @@ class Currency(str, enum.Enum):
     UAH = "UAH"
     PLN = "PLN"
     USD = "USD"
+    EUR = "EUR"
 
 
 class MetalType(str, enum.Enum):

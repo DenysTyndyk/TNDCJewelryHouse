@@ -121,6 +121,22 @@ def test_reset_password_changes_password_and_revokes_sessions(client, caplog):
     assert stale_refresh.status_code == 401
 
 
+def test_reset_password_lifts_lockout(client, caplog):
+    import logging
+
+    caplog.set_level(logging.INFO, logger="app")
+    email, _ = _register(client)
+    for _ in range(settings.max_failed_attempts):
+        _login(client, email, "wrong-password-123")
+    client.post("/auth/forgot-password", json={"email": email})
+    raw_reset_token = _extract_token_from_log(caplog, "PASSWORD_RESET_LINK")
+
+    new_password = "brandnewpassword123"
+    client.post("/auth/reset-password", json={"token": raw_reset_token, "new_password": new_password})
+    limiter.reset()  # 5 failed logins already used the 5/minute login quota
+    assert _login(client, email, new_password).status_code == 200
+
+
 def test_reset_password_rejects_unknown_token(client):
     response = client.post(
         "/auth/reset-password", json={"token": "does-not-exist", "new_password": "whatever123"}

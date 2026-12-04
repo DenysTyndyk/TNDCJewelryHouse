@@ -1,11 +1,13 @@
 """Admin catalog use cases: CRUD, prices with history (Omnibus), image upload to WebP."""
 import uuid
+from collections import defaultdict
 from contextlib import contextmanager
 from io import BytesIO
 from pathlib import Path
 import logging
 
 from PIL import Image, ImageOps, UnidentifiedImageError
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -17,23 +19,30 @@ from app.models.catalog import (
     Product,
     ProductGemstone,
     ProductImage,
+    ProductTranslation,
     ProductVariant,
     VariantPrice,
 )
 from app.repositories import admin_catalog_repository as repo
+from app.repositories import catalog_repository
 from app.schemas.admin_catalog import (
     CategoryCreate,
     CategoryUpdate,
+    ImageAdminOut,
+    ImageUpdate,
     PriceIn,
+    ProductAdminOut,
     ProductCreate,
     ProductGemstoneIn,
     ProductTranslationIn,
     ProductUpdate,
+    VariantAdminOut,
     VariantCreate,
     VariantUpdate,
 )
 logger = logging.getLogger(__name__)
 IMAGE_WIDTHS = (400, 800, 1600)
+ADMIN_PAGE_SIZE = 20
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 40_000_000  # ~6300×6300; stops "decompression bomb" uploads before decoding
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
@@ -298,3 +307,62 @@ def delete_image(db: Session, image_id: int) -> None:
     with _tx(db):
         db.delete(image)
     _delete_files([key])
+
+
+def update_image(db: Session, image_id: int, data: ImageUpdate) -> ProductImage:
+    image = _get(db, ProductImage, image_id)
+    fields = data.model_dump(exclude_unset=True)
+    with _tx(db):
+        if fields.get("is_primary"):
+            repo.clear_primary_image(db, image.product_id)  # only one primary photo per product
+        _apply(image, fields)
+    db.refresh(image)
+    return image
+
+
+# --- admin reads ---
+
+def _image_out(img: ProductImage):
+    from app.services.catalog_service import _image_out as public_image_out
+    return public_image_out(img)
+
+
+def image_admin_out(img: ProductImage) -> ImageAdminOut:
+    return ImageAdminOut.model_validate(img).model_copy(update={"url": _image_out(img).url})
+
+
+def list_products(db: Session, q: str | None, category_id: int | None, publication: str | None, page: int) -> dict:
+    rows, total = repo.list_products(db, q, category_id, publication, ADMIN_PAGE_SIZE, (page - 1) * ADMIN_PAGE_SIZE)
+    images = {
+        img.product_id: _image_out(img)
+        for img in catalog_repository.list_primary_images(db, [r.id for r in rows])
+    }
+    return {
+        "items": [{**r._mapping, "image": images.get(r.id)} for r in rows],
+        "total": total,
+        "page": page,
+        "page_size": ADMIN_PAGE_SIZE,
+    }
+
+
+def get_product_detail(db: Session, product_id: int) -> dict:
+    """Everything the edit form needs, in 5 queries regardless of the number of variants."""
+    product = _get(db, Product, product_id)
+    variants = repo.list_by_product(db, ProductVariant, product_id)
+    prices = defaultdict(list)
+    for price in repo.list_prices(db, [v.id for v in variants]):
+        prices[price.variant_id].append(price)
+    images = repo.list_by_product(
+        db, ProductImage, product_id, ProductImage.is_primary.desc(), ProductImage.sort_order, ProductImage.id
+    )
+    return {
+        **ProductAdminOut.model_validate(product).model_dump(),
+        "translations": repo.list_by_product(db, ProductTranslation, product_id),
+        "variants": [{**VariantAdminOut.model_validate(v).model_dump(), "prices": prices[v.id]} for v in variants],
+        "images": [image_admin_out(img) for img in images],
+        "gemstones": repo.list_by_product(db, ProductGemstone, product_id),
+    }
+
+
+def list_gemstones(db: Session) -> list[Gemstone]:
+    return list(db.scalars(select(Gemstone).order_by(Gemstone.name)))

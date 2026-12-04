@@ -14,25 +14,30 @@ def novelty(published_at: dict[int, datetime]) -> dict[int,float]:
     return {pid: (ts - oldest).total_seconds() / span for pid, ts in published_at.items()}
 
 def combine(
-        candidates,
-        *,
-         behavior: dict[int, float],
-        content: dict[int, float],
+    candidates,
+    *,
+    behavior: dict[int, float],
+    content: dict[int, float],
     popularity: dict[int, float],
     novelty: dict[int, float],
     a: float,
     b: float,
     c: float,
     d: float,
+    favorites: dict[int, float] | None = None,
+    e: float = 0.0,
 ) -> list[tuple[int, float]]:
-    behavior, content, popularity, novelty = map(_scale, (behavior, content, popularity, novelty))
+    behavior, content, popularity, novelty, favorites = map(
+        _scale, (behavior, content, popularity, novelty, favorites or {})
+    )
     scored = [
         (
             pid,
             a * behavior.get(pid, 0.0)
             + b * content.get(pid, 0.0)
             + c * popularity.get(pid, 0.0)
-            + d * novelty.get(pid, 0.0),
+            + d * novelty.get(pid, 0.0)
+            + e * favorites.get(pid, 0.0),
         )
         for pid in candidates
     ]

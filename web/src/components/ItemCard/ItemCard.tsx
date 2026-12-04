@@ -2,8 +2,11 @@ import '../../styles/site.css';
 import ImageSliderOnHover from "./ImageSliderOnHover.jsx";
 import { useCart } from '../../context/cartContext';
 import { useLanguage } from '../../context/languageContext';
+import { useCurrency } from '../../context/currencyContext';
 import type { Item } from '../../types'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import type { MouseEvent } from 'react';
+import { FavoriteButton } from '../index.js';
 
 const activeCart_svg = <svg
 xmlns="http://www.w3.org/2000/svg"
@@ -24,20 +27,34 @@ aria-hidden="true"
 <line x1="10" y1="16" x2="14" y2="16" />
 </svg>
 // The list has no variant_id, so the card links to the product page to pick a variant.
-function ItemCard({ item }: { item: Item }) {
+// onOpen: optional hook for pages that log which result was opened (search clicks).
+function ItemCard({ item, onOpen }: { item: Item; onOpen?: () => void }) {
     const { cart } = useCart();
     const { t } = useLanguage();
+    const { format } = useCurrency();
+    const navigate = useNavigate();
     const isInCart = cart.items.some((line) => line.product_slug === item.slug);
+    const productUrl = `/products/${item.slug}`;
+
+    const openFromPhoto = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest('button')) return; // indicator click switches the photo
+      onOpen?.();
+      navigate(productUrl);
+    };
   return (
     <article className="product">
-      <ImageSliderOnHover images = {item.images} alt={item.title}/>
+      <div className="product__photo-link" onClick={openFromPhoto}>
+        <ImageSliderOnHover images = {item.images} alt={item.title}/>
+      </div>
       <div className="product__meta">
         <span className="product__cat">{item.category}</span>
-<h3 className="product__name"><Link to={`/products/${item.slug}`}>{item.title}</Link></h3>
+<h3 className="product__name"><Link to={`/products/${item.slug}`} onClick={onOpen}>{item.title}</Link></h3>
         {item.description && <p className="product__description">{item.description}</p>}
+
         <div className="product__price-row">
-<span className="product__price">{item.currency ?? 'UAH'} {item.price}</span>
-          <Link to={isInCart ? '/cart' : `/products/${item.slug}`} className="add-to-cart-btn" aria-label={isInCart ? t('product.goToCart') : t('product.addToCart')}>
+<span className="product__price">{format(item.price)}</span>
+          <FavoriteButton productId={item.id} />
+          <Link to={isInCart ? '/cart' : `/products/${item.slug}`} className="add-to-cart-btn" onClick={onOpen} aria-label={isInCart ? t('product.goToCart') : t('product.addToCart')}>
             {activeCart_svg}
           </Link>
         </div>
