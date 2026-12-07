@@ -390,6 +390,7 @@ SHIPPING_METHODS = [
     (DeliveryProvider.NovaPoshta, "Нова Пошта — відділення", Decimal("70.00"), Decimal("1500.00"), 1, 2),
     (DeliveryProvider.UkrPoshta, "Укрпошта", Decimal("50.00"), Decimal("1500.00"), 2, 5),
     (DeliveryProvider.Courier, "Курʼєр по Києву", Decimal("120.00"), Decimal("2000.00"), 0, 1),
+    (DeliveryProvider.InPost, "InPost — Paczkomat", Decimal("250.00"), Decimal("3000.00"), 3, 7),
 ]
 
 

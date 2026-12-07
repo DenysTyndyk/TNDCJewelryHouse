@@ -3,6 +3,7 @@ import { useCart } from '../../context';
 import { useLanguage } from '../../context/languageContext';
 import { Link } from 'react-router-dom';
 import type { CartLine as Line } from '../../types';
+import { useCurrency } from '../../context/currencyContext';
 const removeFromCart_svg = <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
 <path d="M3 6h18"/>
 <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -13,6 +14,7 @@ const removeFromCart_svg = <svg xmlns="http://www.w3.org/2000/svg" width="18" he
 function CartLine({ line, currency }: { line: Line; currency: string }) {
     const {removeFromCart, setQuantity} = useCart() ;
     const { t } = useLanguage();
+    const { hint } = useCurrency();
     const quantity = line.quantity;
     return (
         <article className="product product--cart-line">
@@ -30,7 +32,7 @@ function CartLine({ line, currency }: { line: Line; currency: string }) {
                 <span aria-live="polite">{quantity}</span>
                 <button type="button" onClick={() => setQuantity(line.id, quantity + 1)} disabled={quantity >= line.available} aria-label={t('cart.increase')}>+</button>
               </div>
-              <span className="product__price">{currency} {line.line_total}</span>
+              <span className="product__price">{currency} {line.line_total}{hint(line.line_total)}</span>
               <button
                 onClick={() => removeFromCart(line.id)}
                 className="remove-from-cart-btn" 

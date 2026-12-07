@@ -1854,3 +1854,8 @@ padding-right: 1em ;
 }
 .favorite-btn.is-active { color: #b3261e; }
 .favorite-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.order-line__sku {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

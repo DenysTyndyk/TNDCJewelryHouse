@@ -65,6 +65,7 @@ class OrderOut(BaseModel):
     recipient_name: str
     recipient_phone: str
     customer_email: str | None
+    shipping_country: str
     shipping_city: str | None
     shipping_address_line: str | None
     provider_point_id: str | None
