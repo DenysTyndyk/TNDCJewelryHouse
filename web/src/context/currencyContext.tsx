@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { listExchangeRates } from '../api/catalogApi';
 import type { Currency, ExchangeRate } from '../types';
-import { formatPrice } from '../utils/price';
+import { currencyHint, formatPrice } from '../utils/price';
 
 const STORAGE_KEY = 'currency';
 
@@ -12,6 +12,7 @@ type CurrencyContextValue = {
   rates: ExchangeRate[];
   reloadRates: () => Promise<void>;
   format: (uah: string | number) => string;
+  hint: (uah: string | number) => string; // " (≈ 1 250 PLN)" next to a UAH amount, '' for UAH
 };
 
 const CurrencyContext = createContext<CurrencyContextValue | undefined>(undefined);
@@ -47,12 +48,12 @@ export const CurrencyProvider = ({ children }: { children: React.ReactNode }) =>
   }
 
   const currencies: Currency[] = ['UAH', ...rates.map((r) => r.currency)];
-  // A stored currency whose rate is gone (or a junk value) falls back to UAH
   const currency = currencies.includes(chosen) ? chosen : 'UAH';
   const format = (uah: string | number) => formatPrice(uah, currency, rates);
+  const hint = (uah: string | number) => currencyHint(uah, currency, rates);
 
   return (
-    <CurrencyContext.Provider value={{ currency, setCurrency, currencies, rates, reloadRates, format }}>
+    <CurrencyContext.Provider value={{ currency, setCurrency, currencies, rates, reloadRates, format, hint }}>
       {children}
     </CurrencyContext.Provider>
   );

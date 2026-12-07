@@ -10,3 +10,9 @@ export function formatPrice(uah: string | number, currency: Currency, rates: Exc
   }
   return `≈ ${Math.round(value / Number(rate.rate_to_uah)).toLocaleString()} ${currency}`;
 }
+
+export function currencyHint(uah: string | number, currency: Currency, rates: ExchangeRate[]): string {
+  return currency !== 'UAH' && rates.some((r) => r.currency === currency)
+    ? ` (${formatPrice(uah, currency, rates)})`
+    : '';
+}

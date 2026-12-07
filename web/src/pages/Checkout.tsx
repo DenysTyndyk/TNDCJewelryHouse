@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth, useCart, useTracking } from '../context';
 import { useLanguage } from '../context/languageContext';
+import { useCurrency } from '../context/currencyContext';
 import { createOrder, listShippingMethods } from '../api/orderApi';
 import type { ShippingMethod } from '../types';
 import '../styles/site.css';
 
 // Same rule as the backend (E.164); the server validates again.
 const PHONE_PATTERN = '\\+[1-9]\\d{7,14}';
-const POINT_PROVIDERS = ['NovaPoshta', 'UkrPoshta'];
+const POINT_PROVIDERS = ['NovaPoshta', 'UkrPoshta', 'InPost'];
 
 // Preview only: the server recalculates shipping at checkout.
 function shippingCost(method: ShippingMethod | undefined, subtotal: number): number {
@@ -19,6 +20,7 @@ function shippingCost(method: ShippingMethod | undefined, subtotal: number): num
 
 function Checkout() {
   const { t, language } = useLanguage();
+  const { hint } = useCurrency();
   const { user, accessToken } = useAuth();
   const { cart, cartCount, refresh } = useCart();
   const { canTrack } = useTracking();
@@ -140,7 +142,7 @@ function Checkout() {
                   <span className="shipping-option__meta">
                     {m.delivery_days_min !== null && m.delivery_days_max !== null &&
                       `${m.delivery_days_min}–${m.delivery_days_max} ${t('checkout.days')} · `}
-                    {shippingCost(m, subtotal) === 0 ? t('checkout.free') : `${m.currency} ${m.cost}`}
+                    {shippingCost(m, subtotal) === 0 ? t('checkout.free') : `${m.currency} ${m.cost}${hint(m.cost)}`}
                   </span>
                 </label>
               ))}
@@ -152,8 +154,8 @@ function Checkout() {
             </div>
             {needsPoint ? (
               <div className="field">
-                <label htmlFor="point">{t('checkout.point')}</label>
-                <input id="point" required maxLength={64} placeholder={t('checkout.pointPlaceholder')}
+                <label htmlFor="point">{t(method?.provider === 'InPost' ? 'checkout.paczkomat' : 'checkout.point')}</label>
+                <input id="point" required maxLength={64} placeholder={t(method?.provider === 'InPost' ? 'checkout.paczkomatPlaceholder' : 'checkout.pointPlaceholder')}
                   value={point} onChange={(e) => setPoint(e.target.value)} />
               </div>
             ) : (
@@ -174,16 +176,16 @@ function Checkout() {
             {cart.items.map((line) => (
               <div className="cart-row" key={line.id}>
                 <span>{line.name}{line.size ? ` · ${line.size}` : ''} × {line.quantity}</span>
-                <span>{currency} {line.line_total}</span>
+                <span>{currency} {line.line_total}{hint(line.line_total)}</span>
               </div>
             ))}
-            <div className="cart-row"><span>{t('cart.subtotal')}</span><span>{currency} {cart.subtotal}</span></div>
+            <div className="cart-row"><span>{t('cart.subtotal')}</span><span>{currency} {cart.subtotal}{hint(cart.subtotal)}</span></div>
             <div className="cart-row">
               <span>{t('checkout.shipping')}</span>
-              <span>{shipping === 0 ? t('checkout.free') : `${currency} ${shipping.toFixed(2)}`}</span>
+              <span>{shipping === 0 ? t('checkout.free') : `${currency} ${shipping.toFixed(2)}${hint(shipping)}`}</span>
             </div>
             <div className="cart-row cart-row--total">
-              <span>{t('cart.total')}</span><span>{currency} {(subtotal + shipping).toFixed(2)}</span>
+              <span>{t('cart.total')}</span><span>{currency} {(subtotal + shipping).toFixed(2)}{hint(subtotal + shipping)}</span>
             </div>
             {error && <p className="auth-form__error" role="alert">{error}</p>}
             <button className="btn btn--primary" type="submit" disabled={submitting || methodId === null}>

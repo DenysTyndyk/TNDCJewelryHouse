@@ -76,6 +76,7 @@ class DeliveryProvider(str, enum.Enum):
     NovaPoshta = "NovaPoshta"
     UkrPoshta = "UkrPoshta"
     Courier = "Courier"
+    InPost = "InPost"
 
 
 class EventType(str, enum.Enum):

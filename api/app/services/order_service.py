@@ -15,7 +15,9 @@ from app.core.email import send_email
 from app.repositories import recommendation_repository as reco_repo
 from app.services.recommendation import engine
 from datetime import datetime, timedelta, timezone
-SHIPPING_COUNTRY = "UA"  
+SHIPPING_COUNTRY = "UA"
+# InPost (Paczkomat) delivers only in Poland
+PROVIDER_COUNTRY = {DeliveryProvider.InPost: "PL"}
 ORDERS_PAGE_LIMIT = 50
 ALLOWED_TRANSITIONS: dict[OrderStatus, frozenset[OrderStatus]] = {
     OrderStatus.Pending: frozenset({OrderStatus.Paid, OrderStatus.Cancelled}),
@@ -26,7 +28,7 @@ ALLOWED_TRANSITIONS: dict[OrderStatus, frozenset[OrderStatus]] = {
     OrderStatus.Cancelled: frozenset(),
     OrderStatus.Returned: frozenset(),
 }
-POINT_PROVIDERS = {DeliveryProvider.NovaPoshta, DeliveryProvider.UkrPoshta}
+POINT_PROVIDERS = {DeliveryProvider.NovaPoshta, DeliveryProvider.UkrPoshta, DeliveryProvider.InPost}
 _ORDER_CREATED_TEXT = {
     "uk": {"subject": "Замовлення {number} створено", "intro": "Дякуємо! Ваше замовлення {number} прийнято.",
            "shipping": "Доставка", "total": "Разом", "link": "Статус замовлення"},
@@ -151,7 +153,7 @@ def checkout(
         recipient_name=data.recipient_name,
         recipient_phone=data.recipient_phone,
         customer_email=data.customer_email,
-        shipping_country=SHIPPING_COUNTRY,
+        shipping_country=PROVIDER_COUNTRY.get(method.provider, SHIPPING_COUNTRY),
         shipping_city=data.shipping_city,
         shipping_address_line=data.shipping_address_line,
         provider_point_id=data.provider_point_id,

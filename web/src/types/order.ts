@@ -1,5 +1,5 @@
 // Mirrors api/app/schemas/order.py. Decimals arrive as strings.
-export type DeliveryProvider = 'NovaPoshta' | 'UkrPoshta' | 'Courier';
+export type DeliveryProvider = 'NovaPoshta' | 'UkrPoshta' | 'Courier' | 'InPost';
 
 export type OrderStatus = 'Pending' | 'Paid' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled' | 'Returned';
 
@@ -46,6 +46,7 @@ export type Order = {
     recipient_name: string;
     recipient_phone: string;
     customer_email: string | null;
+    shipping_country: string;
     shipping_city: string | null;
     shipping_address_line: string | null;
     provider_point_id: string | null;
